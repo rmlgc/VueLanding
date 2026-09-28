@@ -1,40 +1,40 @@
 <template>
-    <div class="card-body" :class="{ 'collapsible': collapsible }">
-        <p v-if="!isCollapsed || !collapsible">{{ description }}</p>
-        <button v-if="collapsible" @click="toggleCollapse" class="collapse-btn" aria-label="Toggle description">
-            {{ isCollapsed ? '▼ Mostrar más' : '▲ Mostrar menos' }}
-        </button>
-    </div>
+	<div class="card-body" :class="{ 'collapsible': collapsible }">
+		<p v-if="!isCollapsed || !collapsible">{{ description }}</p>
+		<button v-if="collapsible" @click="toggleCollapse" class="collapse-btn" aria-label="Toggle description">
+			{{ isCollapsed ? '▼ Mostrar más' : '▲ Mostrar menos' }}
+		</button>
+	</div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+	import { ref } from 'vue';
 
-const props = defineProps({
-    description: String,
-    collapsible: {
-        type: Boolean,
-        default: false
-    },
-    maxLength: {
-        type: Number,
-        default: 150
-    }
-});
+	const props = defineProps({
+		description: String,
+		collapsible: {
+			type: Boolean,
+			default: false
+		},
+		maxLength: {
+			type: Number,
+			default: 150
+		}
+	});
 
-const isCollapsed = ref(props.collapsible);
+	const isCollapsed = ref(props.collapsible);
 
-const toggleCollapse = () =>
-{
-    isCollapsed.value = !isCollapsed.value;
-};
+	const toggleCollapse = () =>
+	{
+		isCollapsed.value = !isCollapsed.value;
+	};
 
-const truncatedText = computed(() =>
-{
-    return props.description.length > props.maxLength
-        ? props.description.slice(0, props.maxLength) + '...'
-        : props.description;
-});
+	const truncatedText = computed(() =>
+	{
+		return props.description.length > props.maxLength
+			? props.description.slice(0, props.maxLength) + '...'
+			: props.description;
+	});
 </script>
 
 <style scoped>

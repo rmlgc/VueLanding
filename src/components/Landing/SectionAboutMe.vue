@@ -1,57 +1,57 @@
 <script setup lang="ts">
-import simplebar from 'simplebar-vue';
-import jsondata from '@/assets/json-data.json'
-import { onMounted, ref } from 'vue';
-const jsonData = jsondata;
+	import simplebar from 'simplebar-vue';
+	import jsondata from '@/assets/json-data.json'
+	import { onMounted, ref } from 'vue';
+	const jsonData = jsondata;
 
-const openAccordion = (title: string, event: Event) => {
-	const currentEl = event.currentTarget as Element;
-	const element = document.getElementById(title);
-	if (currentEl == null) return;
-	if (element == null) return;
-	if (currentEl.classList == null) return;
-	currentEl.classList.toggle("open");
-	element.getElementsByClassName("accordion-content")[0].classList.toggle("open");
-}
+	const openAccordion = (title: string, event: Event) => {
+		const currentEl = event.currentTarget as Element;
+		const element = document.getElementById(title);
+		if (currentEl == null) return;
+		if (element == null) return;
+		if (currentEl.classList == null) return;
+		currentEl.classList.toggle("open");
+		element.getElementsByClassName("accordion-content")[0].classList.toggle("open");
+	}
 
-const totalYears = ref(0);
-const totalMonths = ref(0);
+	const totalYears = ref(0);
+	const totalMonths = ref(0);
 
-const totalYearsAcademic = ref(0);
-const totalMonthsAcademic = ref(0);
+	const totalYearsAcademic = ref(0);
+	const totalMonthsAcademic = ref(0);
 
-onMounted(() => {
-	let calculateMonths = 0;
-	jsonData.jobs_trajectory.forEach(job => {
-		const start = parseDate(job.date_start);
-		const end = parseDate(job.date_end);
-		calculateMonths += monthDiff(start, end) + 1;
-	});
+	onMounted(() => {
+		let calculateMonths = 0;
+		jsonData.jobs_trajectory.forEach(job => {
+			const start = parseDate(job.date_start);
+			const end = parseDate(job.date_end);
+			calculateMonths += monthDiff(start, end) + 1;
+		});
 
-	totalYears.value = Math.floor(calculateMonths / 12);
-	totalMonths.value = calculateMonths % 12;
+		totalYears.value = Math.floor(calculateMonths / 12);
+		totalMonths.value = calculateMonths % 12;
 
-	let academicCalculateMonths = 0;
-	jsonData.academic_trajectory.forEach(job => {
-		const start = parseDate(job.date_start);
-		const end = parseDate(job.date_end);
-		academicCalculateMonths += monthDiff(start, end) + 1;
-	});
+		let academicCalculateMonths = 0;
+		jsonData.academic_trajectory.forEach(job => {
+			const start = parseDate(job.date_start);
+			const end = parseDate(job.date_end);
+			academicCalculateMonths += monthDiff(start, end) + 1;
+		});
 
-	totalYearsAcademic.value = Math.floor(academicCalculateMonths / 12);
-	totalMonthsAcademic.value = academicCalculateMonths % 12;
-})
+		totalYearsAcademic.value = Math.floor(academicCalculateMonths / 12);
+		totalMonthsAcademic.value = academicCalculateMonths % 12;
+	})
 
-function parseDate(dateStr: any) {
-	if (dateStr === "Actually") return new Date(); // hoy
-	return new Date(dateStr + " 1"); // asumir día 1
-}
+	function parseDate(dateStr: any) {
+		if (dateStr === "Actually") return new Date(); // hoy
+		return new Date(dateStr + " 1"); // asumir día 1
+	}
 
-function monthDiff(start: any, end: any) {
-	let months = (end.getFullYear() - start.getFullYear()) * 12;
-	months += end.getMonth() - start.getMonth();
-	return Math.max(months, 0);
-}
+	function monthDiff(start: any, end: any) {
+		let months = (end.getFullYear() - start.getFullYear()) * 12;
+		months += end.getMonth() - start.getMonth();
+		return Math.max(months, 0);
+	}
 </script>
 
 <template>

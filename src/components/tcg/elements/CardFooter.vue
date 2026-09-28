@@ -1,41 +1,41 @@
 <template>
-    <footer class="card-footer" :class="`align-${align}`">
-        <div class="footer-actions" v-if="$slots.actions">
-            <slot name="actions"></slot>
-        </div>
-        <div class="footer-meta" v-if="tags || date">
-            <span v-if="date" class="meta-date">{{ formattedDate }}</span>
-            <div v-if="tags" class="meta-tags">
-                <span v-for="(tag, index) in tags" :key="index" class="tag" :style="{ backgroundColor: tagColor }">
-                    {{ tag }}
-                </span>
-            </div>
-        </div>
-    </footer>
+	<footer class="card-footer" :class="`align-${align}`">
+		<div class="footer-actions" v-if="$slots.actions">
+			<slot name="actions"></slot>
+		</div>
+		<div class="footer-meta" v-if="tags || date">
+			<span v-if="date" class="meta-date">{{ formattedDate }}</span>
+			<div v-if="tags" class="meta-tags">
+				<span v-for="(tag, index) in tags" :key="index" class="tag" :style="{ backgroundColor: tagColor }">
+					{{ tag }}
+				</span>
+			</div>
+		</div>
+	</footer>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+	import { computed } from 'vue';
 
-const props = defineProps({
-    tags: Array,
-    date: String,
-    tagColor: {
-        type: String,
-        default: '#4a6fa5'
-    },
-    align: {
-        type: String,
-        validator: (value) => ['left', 'center', 'right', 'space-between'].includes(value),
-        default: 'space-between'
-    }
-});
+	const props = defineProps({
+		tags: Array,
+		date: String,
+		tagColor: {
+			type: String,
+			default: '#4a6fa5'
+		},
+		align: {
+			type: String,
+			validator: (value) => ['left', 'center', 'right', 'space-between'].includes(value),
+			default: 'space-between'
+		}
+	});
 
-const formattedDate = computed(() =>
-{
-    if (!props.date) return '';
-    return new Date(props.date).toLocaleDateString();
-});
+	const formattedDate = computed(() =>
+	{
+		if (!props.date) return '';
+		return new Date(props.date).toLocaleDateString();
+	});
 </script>
 
 <style scoped>

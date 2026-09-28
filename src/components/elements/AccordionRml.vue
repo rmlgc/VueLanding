@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import type { PropType } from 'vue'
-import simplebar from 'simplebar-vue'
+	import type { PropType } from 'vue'
+	import simplebar from 'simplebar-vue'
 
-interface element {
-	text?: string
-	class?: string
-	attribute?: string
-}
+	interface element {
+		text?: string
+		class?: string
+		attribute?: string
+	}
 
-interface AccordionItem {
-	title: string | element
-	description: string | element
-	icon?: string
-}
+	interface AccordionItem {
+		title: string | element
+		description: string | element
+		icon?: string
+	}
 
-const props = defineProps({
-	accordion: Object as PropType<AccordionItem>
-})
+	const props = defineProps({
+		accordion: Object as PropType<AccordionItem>
+	})
 
-const openAccordion = (title: string, event: Event) => {
-	const currentEl = event.currentTarget as Element
-	const element = document.getElementById(title)
-	if (currentEl == null) return
-	if (element == null) return
-	currentEl.classList.toggle("open")
-}
+	const openAccordion = (title: string, event: Event) => {
+		const currentEl = event.currentTarget as Element
+		const element = document.getElementById(title)
+		if (currentEl == null) return
+		if (element == null) return
+		currentEl.classList.toggle("open")
+	}
 </script>
 
 <template>

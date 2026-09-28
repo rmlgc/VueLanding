@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+	import { ref } from 'vue'
 
-const open = ref(false)
+	const open = ref(false)
 </script>
 <template>
-  <section class="wrap-center wrap-wip" @click="open = !open">
-    <span class="material-symbols-outlined">touch_app</span>
-    <h1 :class="`text--interact text-center ${open ? 'open' : ''}`">
-      <span :class="`${open ? 'inline-block' : ''}`">
-        <span class="text--wip text-increase">W</span>
-        <span class="text--wip text-reduces">ork&nbsp;</span>
-      </span>
-      <span :class="`${open ? 'inline-block' : ''}`">
-        <span class="text--wip text-increase">I</span>
-        <span class="text--wip text-reduces">n&nbsp;</span>
-      </span>
-      <span :class="`${open ? 'inline-block' : ''}`">
-        <span class="text--wip text-increase">P</span>
-        <span class="text--wip text-reduces">rogress</span>
-      </span>
-    </h1>
-    <span class="material-symbols-outlined">touch_app</span>
-  </section>
+	<section class="wrap-center wrap-wip" @click="open = !open">
+		<span class="material-symbols-outlined">touch_app</span>
+		<h1 :class="`text--interact text-center ${open ? 'open' : ''}`">
+			<span :class="`${open ? 'inline-block' : ''}`">
+				<span class="text--wip text-increase">W</span>
+				<span class="text--wip text-reduces">ork&nbsp;</span>
+			</span>
+			<span :class="`${open ? 'inline-block' : ''}`">
+				<span class="text--wip text-increase">I</span>
+				<span class="text--wip text-reduces">n&nbsp;</span>
+			</span>
+			<span :class="`${open ? 'inline-block' : ''}`">
+				<span class="text--wip text-increase">P</span>
+				<span class="text--wip text-reduces">rogress</span>
+			</span>
+		</h1>
+		<span class="material-symbols-outlined">touch_app</span>
+	</section>
 </template>
 <style scoped lang="scss">
 $deep: 10;

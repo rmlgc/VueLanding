@@ -1,22 +1,22 @@
 <template>
-    <blockquote class="card-quote" :style="{ borderColor: accentColor }" @dblclick="$emit('randomize')">
-        <span class="quote-icon">“</span>
-        {{ quote }}
-        <span class="quote-author" v-if="author">— {{ author }}</span>
-    </blockquote>
+	<blockquote class="card-quote" :style="{ borderColor: accentColor }" @dblclick="$emit('randomize')">
+		<span class="quote-icon">“</span>
+		{{ quote }}
+		<span class="quote-author" v-if="author">— {{ author }}</span>
+	</blockquote>
 </template>
 
 <script setup>
-defineProps({
-    quote: String,
-    author: String,
-    accentColor: {
-        type: String,
-        default: '#4a6fa5'
-    }
-});
+	defineProps({
+		quote: String,
+		author: String,
+		accentColor: {
+			type: String,
+			default: '#4a6fa5'
+		}
+	});
 
-defineEmits(['randomize']);
+	defineEmits(['randomize']);
 </script>
 
 <style scoped>

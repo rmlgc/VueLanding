@@ -1,76 +1,76 @@
 <script setup lang="ts">
-import simplebar from 'simplebar-vue';
-import heroMenu from '@/components/hero/heroMenu.vue';
-import HeroAccordionMenu from '@/components/hero/heroAccordionMenu.vue'
-import jsondata from '@/assets/data_knowledges_cards.json'
-import { ref, onMounted } from 'vue'
-import { toggleHeight, setupToggleHeightOnClick } from '@/assets/erre-web-helpers/src/helpers/toggleHeight.js';
+	import simplebar from 'simplebar-vue';
+	import heroMenu from '@/components/hero/heroMenu.vue';
+	import HeroAccordionMenu from '@/components/hero/heroAccordionMenu.vue'
+	import jsondata from '@/assets/data_knowledges_cards.json'
+	import { ref, onMounted } from 'vue'
+	import { toggleHeight, setupToggleHeightOnClick } from '@/assets/erre-web-helpers/src/helpers/toggleHeight.js';
 
-const activeIndex = ref(null)
-const jsonData = jsondata;
+	const activeIndex = ref<number | undefined>(undefined)
+	const jsonData = jsondata;
 
-const sections = [
-	{
-		title: 'Frontend',
-		subtitle: 'Vue, React, Svelte',
-		items: ['Vue 3', 'React 18', 'SvelteKit']
-	},
-	{
-		title: 'Backend',
-		subtitle: 'Node, Laravel',
-		items: ['Laravel 9', 'Express', 'Bun']
-	},
-	{
-		title: 'Frontend',
-		subtitle: 'Vue, React, Svelte',
-		items: ['Vue 3', 'React 18', 'SvelteKit']
-	},
-	{
-		title: 'Backend',
-		subtitle: 'Node, Laravel',
-		items: ['Laravel 9', 'Express', 'Bun']
-	},
-	{
-		title: 'Frontend',
-		subtitle: 'Vue, React, Svelte',
-		items: ['Vue 3', 'React 18', 'SvelteKit']
-	},
-	{
-		title: 'Backend',
-		subtitle: 'Node, Laravel',
-		items: ['Laravel 9', 'Express', 'Bun']
+	const sections = [
+		{
+			title: 'Frontend',
+			subtitle: 'Vue, React, Svelte',
+			items: ['Vue 3', 'React 18', 'SvelteKit']
+		},
+		{
+			title: 'Backend',
+			subtitle: 'Node, Laravel',
+			items: ['Laravel 9', 'Express', 'Bun']
+		},
+		{
+			title: 'Frontend',
+			subtitle: 'Vue, React, Svelte',
+			items: ['Vue 3', 'React 18', 'SvelteKit']
+		},
+		{
+			title: 'Backend',
+			subtitle: 'Node, Laravel',
+			items: ['Laravel 9', 'Express', 'Bun']
+		},
+		{
+			title: 'Frontend',
+			subtitle: 'Vue, React, Svelte',
+			items: ['Vue 3', 'React 18', 'SvelteKit']
+		},
+		{
+			title: 'Backend',
+			subtitle: 'Node, Laravel',
+			items: ['Laravel 9', 'Express', 'Bun']
+		}
+	]
+
+	// onMounted(() => {
+	// 	setupToggleHeightOnClick();
+	// });
+
+	const mapJsonToHeroAccordion = (categories: any[]) => {
+		return categories.map((category: any) => ({
+			title: category.name,
+			subtitle: category.description,
+			items: category.cards.map((card: any) => {
+				return {
+					name: card.name,
+					description: card.description,
+					level: card.level,
+					quote: Array.isArray(card.quote) ? card.quote.join(' / ') : card.quote,
+					type: card.type,
+					tcg_type: card.tcg_type,
+					id: card.id,
+					tags: card.tags || [],
+					features: card.features || card.strengths || [],
+					icon: card.icon || null,
+					stats: card.stats || {},
+					projects: card.projects || [],
+					interactions: card.interactions || {}
+				}
+			}),
+			theme: category.tcg_theme // si necesitas usarlo para color u otro prop extendido
+		}))
 	}
-]
-
-// onMounted(() => {
-// 	setupToggleHeightOnClick();
-// });
-
-const mapJsonToHeroAccordion = (categories: object) => {
-	return categories.map((category: object) => ({
-		title: category.name,
-		subtitle: category.description,
-		items: category.cards.map(card => {
-			return {
-				name: card.name,
-				description: card.description,
-				level: card.level,
-				quote: Array.isArray(card.quote) ? card.quote.join(' / ') : card.quote,
-				type: card.type,
-				tcg_type: card.tcg_type,
-				id: card.id,
-				tags: card.tags || [],
-				features: card.features || card.strengths || [],
-				icon: card.icon || null,
-				stats: card.stats || {},
-				projects: card.projects || [],
-				interactions: card.interactions || {}
-			}
-		}),
-		theme: category.tcg_theme // si necesitas usarlo para color u otro prop extendido
-	}))
-}
-const accordionData = mapJsonToHeroAccordion(jsondata.tech_stack_cards.categories)
+	const accordionData = mapJsonToHeroAccordion(jsondata.tech_stack_cards.categories)
 </script>
 <template>
 	<section role="region" aria-labelledby="knowledge-title" lang="es" class="knowledge-section">
@@ -101,7 +101,7 @@ const accordionData = mapJsonToHeroAccordion(jsondata.tech_stack_cards.categorie
 
 
 							<div :id="item.id + '-' + item.level" v-for="(item) in section.items"
-								v-on:click.prevent="toggleHeight($event.currentTarget.querySelector('.accordion-details'))"
+								v-on:click.prevent="toggleHeight(($event.currentTarget as HTMLElement | null)?.querySelector('.accordion-details'))"
 								class="hero-accordion-body-content-items">
 								<h4>
 									<span>
