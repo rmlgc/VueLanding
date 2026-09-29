@@ -1,71 +1,128 @@
 <script setup lang="ts">
+import { useI18n } from '@/i18n'
 
+const { t } = useI18n()
+
+const projects = [
+	{
+		id: 'amigaria',
+		titleKey: 'portfolio.amigariaTitle',
+		descKey: 'portfolio.amigariaDesc',
+		quote: 'La tecnología une cuando se diseña para todos.',
+		techStack: ['Vue.js', 'WCAG AA', 'Agile / Scrum', 'GitFlow', 'CSS3'],
+		links: [
+			{ labelKey: 'portfolio.viewLanding', url: 'https://amigaria-dev.vercel.app/' },
+			{ labelKey: 'portfolio.viewApp', url: 'https://amigaria-app.vercel.app/login' }
+		]
+	},
+	{
+		id: 'dummy-portfolio',
+		titleKey: 'portfolio.dummyPortfolioTitle',
+		descKey: 'portfolio.dummyPortfolioDesc',
+		quote: 'Menos es más... pero bien conectado.',
+		techStack: ['Vue 3', 'Quasar Components', 'REST API', 'Responsive UI'],
+		links: [
+			{ labelKey: 'portfolio.viewDemo', url: 'https://rmlgc.github.io/dummyportfolio-vue/' }
+		]
+	}
+]
 </script>
+
 <template>
-	<section>
-		<header class="title-tag" role="banner">
-			<h1 id="knowledge-title" class="text-body1">
-				Portfolio
-			</h1>
-			<p class="text-body2" aria-hidden="true">
-				The highlights reel.
-				<!-- A peek at what I'm most proud of. -->
+	<section class="portfolio-section" aria-labelledby="portfolio-title">
+		<header class="title-tag">
+			<h2 id="portfolio-title" class="text-body1 title-tag-text">
+				{{ t('portfolio.title') }}
+			</h2>
+			<p class="text-body2 title-tag-text">
+				{{ t('portfolio.subtitle') }}
 			</p>
 		</header>
+
 		<div class="portfolio-box">
-			<div class="portfolio-item">
-				<h3>Amigaria WebApp</h3>
-				<p>Amigaria is an accessible web platform for social integration.</p>
-				<p>developed in group in EOI frontend develop course, doing Agile methods and publish git versions.</p>
-				<a class="active" href="https://amigaria-dev.vercel.app/" target="_blank">Amigaria - Landing</a>
-				<a class="active" href="https://amigaria-app.vercel.app/login" target="_blank">Amigaria - WebApp</a>
-			</div>
-			<div class="portfolio-item">
-				<h3>Vue Dummyportfolio</h3>
-				<p>Work In Progress</p>
-				<p>Simple Web App. render, connect to Rest Apis and list data</p>
-				<p>Developed in Vue, using Quasar VueJs Components. for a simple mobile and desktop style design</p>
-				<a class="active" href="https://rmlgc.github.io/dummyportfolio-vue/" target="_blank">Web</a>
+			<div
+				v-for="project in projects"
+				:key="project.id"
+				class="portfolio-item"
+			>
+				<h3>{{ t(project.titleKey) }}</h3>
+				<p>{{ t(project.descKey) }}</p>
+
+				<div class="tech-stack-pills">
+					<span v-for="tech in project.techStack" :key="tech" class="tech-pill">
+						{{ tech }}
+					</span>
+				</div>
+
+				<div class="project-actions">
+					<a
+						v-for="link in project.links"
+						:key="link.url"
+						:href="link.url"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="active"
+					>
+						{{ t(link.labelKey) }}
+					</a>
+				</div>
 			</div>
 		</div>
-		<!-- <div class="card spell-card">
-  <h3>Amigaria</h3>
-  <div class="card-type">Conjuro - Social</div>
-  <p class="card-desc">Plataforma accesible construida con Vue.js y Agile.</p>
-  <ul class="card-tech">
-    <li>Vue.js (Nivel: Intermedio)</li>
-    <li>WCAG AA (Accesibilidad)</li>
-  </ul>
-  <blockquote>"La tecnología une cuando se diseña para todos."</blockquote>
-</div> -->
 	</section>
 </template>
+
 <style scoped lang="scss">
 .portfolio {
-  &-box {
-    position: relative;
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-    padding: 1rem 0px;
-  }
+	&-box {
+		position: relative;
+		display: flex;
+		gap: 2rem;
+		flex-wrap: wrap;
+		padding: 1rem 0;
+	}
 
-  &-item {
-    flex: 1 1 calc(50% - 2rem);
-    position: sticky;
-    min-height: 320px;
-    min-width: 320px;
-    border: 1px solid var(--text-color-opacity);
-    box-shadow: 1px 1px 1px 1px var(--text-color-opacity);
-    background-color: var(--text-color-opacity);
-    color: var(--background-color-opacity);
-    transition: all .75s ease-in-out;
-    cursor: not-allowed;
+	&-item {
+		flex: 1 1 calc(50% - 2rem);
+		min-height: 280px;
+		min-width: 300px;
+		border: 1px solid var(--text-color-opacity);
+		box-shadow: 1px 1px 1px 1px var(--text-color-opacity);
+		background-color: var(--background-color-opacity);
+		color: var(--text-color);
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		transition: all 0.5s ease-in-out;
 
-    &:hover {
-      background-color: var(--text-color);
-      color: var(--background-color);
-    }
-  }
+		&:hover {
+			border-color: var(--link-color);
+			box-shadow: 1px 1px 4px 1px var(--link-color-opacity);
+		}
+
+		h3 {
+			margin-top: 0;
+			color: var(--text-color);
+		}
+
+		p {
+			color: var(--text-color);
+			line-height: 1.5;
+		}
+	}
+}
+
+.tech-stack-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin: 0.75rem 0;
+}
+
+.project-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
 }
 </style>

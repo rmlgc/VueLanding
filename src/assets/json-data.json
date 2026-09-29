@@ -1,11 +1,11 @@
 {
     "jobs_trajectory": [
         {
-            "job": "fullstack/Chief Technology Officer (CTO)",
+            "job": "FullStack / Chief Technology Officer (CTO)",
             "company": "Hoteligy",
-            "description": "Responsible for the design and implementation of the architecture in a social media network. Full stack development, task and time management. Server maintenance, Git, integrations and deployments.",
+            "description": "Responsible for the architecture design and full-stack implementation of a social network platform. Team leadership, sprint planning, server administration, CI/CD pipelines, and cloud deployments.",
             "date_start": "February 2024",
-            "date_end": "Actually",
+            "date_end": "Present",
             "tech_stack": [
                 {
                     "code": "react",
@@ -41,7 +41,7 @@
         {
             "job": "FullStack Web Developer",
             "company": "Hoteligy",
-            "description": "Daily maintenance of legacy webApp in PHP with \"smarty\" mannaged template into ERP and Html/JQuery for frontend. Was necessary learn HereMapsApi and TraccarApi for new integration of tracking vehicles.",
+            "description": "Maintenance and modernization of legacy PHP ERP web applications with Smarty templates and jQuery. Integrated Here Maps API and Traccar API for real-time fleet vehicle tracking.",
             "date_start": "March 2023",
             "date_end": "May 2023",
             "tech_stack": [
@@ -78,7 +78,7 @@
         {
             "job": "FrontEnd Web Developer",
             "company": "GF-tic",
-            "description": "I did craft webApps, ERP and CMS for Hotels and enterprise and even maintenance support and unit test.",
+            "description": "Engineered web applications, ERPs, and custom CMS platforms for hotels and corporate clients, including technical support and unit testing.",
             "date_start": "July 2022",
             "date_end": "January 2023",
             "tech_stack": [
@@ -115,7 +115,7 @@
         {
             "job": "FullStack Web Developer",
             "company": "RefineriaWeb",
-            "description": "I did develop, craft and deploy web Apps/CMS. besides, craft newsletters and email signs digital. Resolve users questions/issues and start/continue news projects were part of my day-to-day life.",
+            "description": "Developed and deployed web applications and CMS platforms, along with responsive HTML email newsletters and digital email signatures.",
             "date_start": "June 2018",
             "date_end": "November 2019",
             "tech_stack": [
@@ -150,9 +150,9 @@
             ]
         },
         {
-            "job": "FullStack Web Developer (practice)",
+            "job": "FullStack Web Developer (Internship)",
             "company": "Boomeraling",
-            "description": "Wordpress maintenance and aplying new styles for new webs/blogs.",
+            "description": "WordPress theme customization and applying responsive modern styles for blogs and websites.",
             "date_start": "October 2013",
             "date_end": "November 2013",
             "tech_stack": [
@@ -173,26 +173,17 @@
             ]
         }
     ],
-    "academic_complementary_trajectory": [
-        {
-            "name": "Eureka",
-            "description": "",
-            "date_start": "April 2012",
-            "date_end": "April 2012",
-            "tech_stack": []
-        }
-    ],
     "academic_trajectory": [
         {
             "name": "Always learning, never unlearning 💪",
-            "description": "",
+            "description": "Continuous self-learning in modern web frameworks, AI tools, and full-stack architecture.",
             "date_start": "January 2023",
-            "date_end": "Actually",
+            "date_end": "Present",
             "tech_stack": []
         },
         {
-            "name": "FP grado superior de Desarrollo de Aplicaciones Web (DAW)",
-            "description": "",
+            "name": "FP Grado Superior en Desarrollo de Aplicaciones Web (DAW)",
+            "description": "Higher Vocational Degree in Web Application Development.",
             "date_start": "September 2018",
             "date_end": "July 2021",
             "tech_stack": [
@@ -201,69 +192,41 @@
                     "name": "HTML5",
                     "description": "HTML5",
                     "short_description": "HTML5",
-                    "level": "beginner"
+                    "level": "advanced"
                 },
                 {
                     "code": "CSS3",
                     "name": "CSS3",
                     "description": "CSS3",
                     "short_description": "CSS3",
-                    "level": "beginner"
+                    "level": "advanced"
                 },
                 {
                     "code": "JavaScript",
                     "name": "JavaScript",
                     "description": "JavaScript",
                     "short_description": "JavaScript",
-                    "level": "beginner"
+                    "level": "advanced"
                 },
                 {
                     "code": "PHP",
                     "name": "PHP",
                     "description": "PHP",
                     "short_description": "PHP",
-                    "level": "beginner"
+                    "level": "intermediate"
                 },
                 {
                     "code": "MySQL",
                     "name": "MySQL",
                     "description": "MySQL",
                     "short_description": "MySQL",
-                    "level": "beginner"
-                },
-                {
-                    "code": "Oracle",
-                    "name": "Oracle",
-                    "description": "Oracle",
-                    "short_description": "Oracle",
-                    "level": "beginner"
-                },
-                {
-                    "code": "BASH",
-                    "name": "BASH",
-                    "description": "BASH",
-                    "short_description": "BASH",
-                    "level": "beginner"
-                },
-                {
-                    "code": "JAVA",
-                    "name": "JAVA",
-                    "description": "JAVA",
-                    "short_description": "JAVA",
-                    "level": "beginner"
-                },
-                {
-                    "code": "Python",
-                    "name": "Python",
-                    "description": "Python",
-                    "short_description": "Python",
-                    "level": "beginner"
+                    "level": "intermediate"
                 }
             ]
         },
         {
-            "name": "FP grado medio de Sistemas Microinformaticos y Redes (SMR)",
-            "description": "",
+            "name": "FP Grado Medio en Sistemas Microinformáticos y Redes (SMR)",
+            "description": "Vocational Degree in Microcomputer Systems and Networks.",
             "date_start": "September 2010",
             "date_end": "July 2012",
             "tech_stack": [
@@ -272,77 +235,21 @@
                     "name": "MySQL",
                     "description": "MySQL",
                     "short_description": "MySQL",
-                    "level": "beginner"
-                },
-                {
-                    "code": "PHP",
-                    "name": "PHP",
-                    "description": "PHP",
-                    "short_description": "PHP",
-                    "level": "beginner"
-                },
-                {
-                    "code": "BASH",
-                    "name": "BASH",
-                    "description": "BASH",
-                    "short_description": "BASH",
-                    "level": "beginner"
-                },
-                {
-                    "code": "Python",
-                    "name": "Python",
-                    "description": "Python",
-                    "short_description": "Python",
-                    "level": "beginner"
+                    "level": "intermediate"
                 },
                 {
                     "code": "Apache2",
                     "name": "Apache2",
                     "description": "Apache2",
                     "short_description": "Apache2",
-                    "level": "beginner"
+                    "level": "intermediate"
                 },
                 {
-                    "code": "IPtables",
-                    "name": "IPtables",
-                    "description": "IPtables",
-                    "short_description": "IPtables",
-                    "level": "beginner"
-                },
-                {
-                    "code": "SAMBA",
-                    "name": "SAMBA",
-                    "description": "SAMBA",
-                    "short_description": "SAMBA",
-                    "level": "beginner"
-                },
-                {
-                    "code": "Squid",
-                    "name": "Squid",
-                    "description": "Squid",
-                    "short_description": "Squid",
-                    "level": "beginner"
-                },
-                {
-                    "code": "PXE",
-                    "name": "PXE",
-                    "description": "PXE",
-                    "short_description": "PXE",
-                    "level": "beginner"
-                },
-                {
-                    "code": "DHCP",
-                    "name": "DHCP",
-                    "description": "DHCP",
-                    "short_description": "DHCP",
-                    "level": "beginner"
-                },
-                {
-                    "code": "RADIUS",
-                    "name": "RADIUS",
-                    "description": "RADIUS",
-                    "short_description": "RADIUS",
-                    "level": "beginner"
+                    "code": "Linux",
+                    "name": "Linux / Bash",
+                    "description": "Linux",
+                    "short_description": "Linux",
+                    "level": "intermediate"
                 }
             ]
         }
