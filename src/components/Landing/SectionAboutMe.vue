@@ -114,9 +114,31 @@ function monthDiff(start: Date, end: Date): number {
 						<small>{{ t('aboutMe.backendDesc') }}</small>
 					</p>
 				</AccordionItem>
+
+				<AccordionItem
+					id="helpdesk-support"
+					:title="t('aboutMe.helpdeskTitle')"
+					:default-open="false"
+					prefix=""
+				>
+					<p>
+						<small>{{ t('aboutMe.helpdeskDesc') }}</small>
+					</p>
+				</AccordionItem>
 			</div>
 
-			<p class="text-body2">{{ t('aboutMe.helpdeskTitle') }}</p>
+			<div class="accordions-list">
+				<AccordionItem
+					id="entrepreneurship-projects"
+					:title="t('aboutMe.entrepreneurshipTitle')"
+					:default-open="false"
+					prefix=""
+				>
+					<p>
+						<small>{{ t('aboutMe.entrepreneurshipDesc') }}</small>
+					</p>
+				</AccordionItem>
+			</div>
 
 			<hr>
 

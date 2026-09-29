@@ -31,7 +31,10 @@ export default {
     frontendDesc: "Specialized in crafting engaging, accessible, reactive, and high-performance client-side user interfaces.",
     backendTitle: "$ Backend Web Developer",
     backendDesc: "Developing server-side architecture, microservices, REST API integrations, and structured relational databases.",
-    helpdeskTitle: "$ Helpdesk Operator & IT Support",
+    helpdeskTitle: "$: Helpdesk Operator & IT Support",
+    helpdeskDesc: "Hardware maintenance, troubleshooting, and system upgrades across public sector administration. My biggest takeaway: users rarely read instructions. Putting into play the patience I am known for and developing a strong focus on real-world accessibility and usability: creating foolproof, friction-free interfaces so intuitive that anyone can navigate them effortlessly.",
+    entrepreneurshipTitle: "$: Entrepreneurial Initiatives & In-House Projects",
+    entrepreneurshipDesc: "Team-driven entrepreneurial phase developing in-house projects. While they did not reach the expected market traction, they provided invaluable growth in resilience, product vision alongside business logic, and the drive to master professional web engineering.",
     freeTimeTitle: "🧑‍🎨 In my free time:",
     videogames: "$ 👾 Play Videogames 🎲",
     contentCreator: "$ 🎥 Content Creator 🐒"
@@ -42,39 +45,43 @@ export default {
     present: "Present",
     technologiesUsed: "Technologies used: {techs}",
     jobs: {
+      all4uLead: {
+        job: "Tech Lead & FullStack Developer",
+        description: "Technical leadership and architecture for the All4U monetization platform. Planning and executing the migration from a legacy system to a custom in-house solution, dev team coordination, cloud infrastructure, and anti-fraud/bot mitigation."
+      },
       hoteligyCto: {
-        job: "FullStack / Chief Technology Officer (CTO)",
-        description: "Responsible for architecture design and full-stack implementation of a social network platform. Technical leadership, sprint planning, server administration, CI/CD pipelines, and cloud deployments."
+        job: "Tech Lead & FullStack Developer",
+        description: "Technical leadership and architecture for the All4U monetization platform. Planning and executing the migration from a legacy system to a custom in-house solution, dev team coordination, cloud infrastructure, and anti-fraud/bot mitigation."
       },
       hoteligyDev: {
         job: "FullStack Web Developer",
-        description: "Daily maintenance of legacy PHP ERP web applications with Smarty templates and jQuery. Integrated Here Maps API and Traccar API for real-time fleet vehicle tracking and geolocation."
+        description: "Module development and decoupled integration of fleet tracking & mapping APIs (Here Maps, Traccar) for large-scale hotel ERP systems using PHP, jQuery, and Smarty."
       },
       gfticDev: {
-        job: "FrontEnd Web Developer",
-        description: "Engineered web applications, ERPs, and custom CMS platforms for hotels and corporate clients, including technical support and unit testing with Jest."
+        job: "FrontEnd & Web Developer",
+        description: "Maintenance of Vue.js web apps and significant UI/UX improvements across hotel management platforms and ERPs built on CakePHP."
       },
       refineriaDev: {
         job: "FullStack Web Developer",
-        description: "Developed and deployed web applications and CMS platforms with WordPress. Created responsive HTML email newsletters and digital email signatures."
+        description: "Web and CMS development using Laravel (AdminLTE), OctoberCMS, and WordPress. Responsive HTML newsletter authoring and autonomous backend problem-solving."
       },
       boomeralingDev: {
         job: "FullStack Web Developer (Internship)",
-        description: "WordPress theme customization and applying responsive modern styles for blogs and websites."
+        description: "Early professional experience building landing pages (HTML5/CSS3/JS) and customizing WordPress themes."
       }
     },
     academic: {
       alwaysLearning: {
         name: "Always learning, never unlearning 💪",
-        description: "Continuous self-learning in web frameworks, AI tools, and full-stack architecture."
+        description: "Architectural migrations, modernization and maintenance leveraging AI & agentic workflows. Continuous learning focused on bridging modern technologies with existing systems with flexibility."
       },
       daw: {
         name: "Higher Vocational Degree in Web Application Development (DAW)",
-        description: "Official vocational qualification in web development."
+        description: "Specialization in MVC architecture and relational databases. Development and real-world deployment of a live tournament and event management platform."
       },
       smr: {
         name: "Vocational Degree in Microcomputer Systems and Networks (SMR)",
-        description: "Official qualification in systems, networks, and server administration."
+        description: "Core foundations in Linux/Windows servers and networking. The background behind my cloud infrastructure management (Hetzner, AWS, Cloudflare), payment gateways, and deployments."
       }
     },
     dates: {

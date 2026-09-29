@@ -31,7 +31,10 @@ export default {
     frontendDesc: "Especializado en la creación de interfaces de usuario interactivas, accesibles, reactivas y de alto rendimiento.",
     backendTitle: "$ Backend Web Developer",
     backendDesc: "Desarrollo de lógica de servidor, microservicios, integración de APIs REST y bases de datos estructuradas.",
-    helpdeskTitle: "$ Operador Helpdesk & Soporte TI",
+    helpdeskTitle: "$: Operador Helpdesk & Soporte TI",
+    helpdeskDesc: "Mantenimiento, diagnóstico y actualización de equipos e infraestructuras en administraciones públicas. Mi mayor aprendizaje: entender que los usuarios raramente leen instrucciones. Poner en juego la paciencia que siempre me han destacado y desarrollando una fijación por la accesibilidad y usabilidad real: crear interfaces tan intuitivas, tolerantes a errores y claras que cualquier persona pueda usarlas sin fricción.",
+    entrepreneurshipTitle: "$: Iniciativa de Emprendimiento & Proyectos Propios",
+    entrepreneurshipDesc: "Etapa de emprendimiento en equipo desarrollando proyectos propios. Aunque no alcanzaron la tracción esperada, me aportaron un aprendizaje invaluable en resiliencia, visión de producto junto a su lógica de negocio y la convicción de profundizar al máximo en la ingeniería web profesional.",
     freeTimeTitle: "🧑‍🎨 En mi tiempo libre:",
     videogames: "$ 👾 Jugar Videojuegos 🎲",
     contentCreator: "$ 🎥 Creador de contenido 🐒"
@@ -42,39 +45,43 @@ export default {
     present: "Actualidad",
     technologiesUsed: "Tecnologías utilizadas: {techs}",
     jobs: {
+      all4uLead: {
+        job: "Tech Lead & FullStack Developer",
+        description: "Liderazgo técnico y arquitectura en la plataforma de monetización All4U. Planificación y ejecución de la migración desde un sistema legacy a una solución propia a medida, gestión del equipo de desarrollo, infraestructura y mitigación de fraude, bots y ciberataques."
+      },
       hoteligyCto: {
-        job: "FullStack / Chief Technology Officer (CTO)",
-        description: "Responsable del diseño de arquitectura y desarrollo fullstack en plataforma de red social. Liderazgo técnico, gestión de tareas y sprints, administración de servidores, pipelines CI/CD y despliegues."
+        job: "Tech Lead & FullStack Developer",
+        description: "Liderazgo técnico y arquitectura en la plataforma de monetización All4U. Planificación y ejecución de la migración desde un sistema legacy a una solución propia a medida, gestión del equipo de desarrollo, infraestructura y mitigación de fraude, bots y ciberataques."
       },
       hoteligyDev: {
         job: "FullStack Web Developer",
-        description: "Mantenimiento diario de aplicaciones web ERP heredadas en PHP con plantillas Smarty y jQuery. Integración de Here Maps API y Traccar API para seguimiento y geolocalización de flotas en tiempo real."
+        description: "Desarrollo de módulo e integración desacoplada de APIs de geolocalización y rastreo de flotas (Here Maps, Traccar) para ERP hotelero de gran escala en PHP, jQuery y Smarty."
       },
       gfticDev: {
-        job: "FrontEnd Web Developer",
-        description: "Desarrollo de aplicaciones web, ERPs y plataformas CMS a medida para hoteles y empresas, soporte técnico y pruebas unitarias con Jest."
+        job: "FrontEnd & Web Developer",
+        description: "Mantenimiento de la aplicación web en Vue.js y optimización de UI/UX en plataformas y ERPs para el sector hotelero basadas en CakePHP."
       },
       refineriaDev: {
         job: "FullStack Web Developer",
-        description: "Desarrollo y despliegue de aplicaciones web y CMS con WordPress. Maquetación de newsletters HTML responsive y firmas digitales de correo electrónico."
+        description: "Desarrollo de plataformas web y CMS con Laravel (AdminLTE), OctoberCMS y WordPress. Maquetación de newsletters responsive y resolución autónoma de incidencias en backend."
       },
       boomeralingDev: {
         job: "FullStack Web Developer (Prácticas)",
-        description: "Mantenimiento de temas de WordPress y aplicación de estilos responsive modernos para blogs y sitios web."
+        description: "Primeros pasos profesionales en maquetación de landing pages (HTML5/CSS3/JS) y personalización de plantillas en WordPress."
       }
     },
     academic: {
       alwaysLearning: {
         name: "Siempre aprendiendo, nunca desaprendiendo 💪",
-        description: "Autoaprendizaje continuo en frameworks web, herramientas de IA y arquitectura fullstack."
+        description: "Migración, modernización y mantenimiento de arquitecturas asistidas por IA y agentes. Aprendizaje continuo enfocado en adaptar nuevas tecnologías con lo existente, aplicando siempre el enfoque más flexible y efectivo."
       },
       daw: {
         name: "FP Grado Superior en Desarrollo de Aplicaciones Web (DAW)",
-        description: "Titulación oficial técnica en desarrollo web fullstack."
+        description: "Especialización en arquitectura MVC y bases de datos relacionales. Desarrollo y testeo en entornos reales de una plataforma para gestión de torneos y eventos en vivo."
       },
       smr: {
         name: "FP Grado Medio en Sistemas Microinformáticos y Redes (SMR)",
-        description: "Titulación oficial en administración de sistemas, redes y servidores."
+        description: "Fundamentos en servidores Linux/Windows y redes. Bases que hoy me permiten administrar infraestructura cloud (Hetzner, AWS, Cloudflare), pasarelas de pago, despliegues y migraciones."
       }
     },
     dates: {

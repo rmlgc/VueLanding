@@ -6,10 +6,12 @@ const { t } = useI18n()
 const jsonData = jsondata
 
 const jobKeyMap: Record<string, string> = {
-	'fullstack/Chief Technology Officer (CTO)': 'hoteligyCto',
-	'FullStack / Chief Technology Officer (CTO)': 'hoteligyCto',
+	'Tech Lead & FullStack Developer': 'all4uLead',
+	'fullstack/Chief Technology Officer (CTO)': 'all4uLead',
+	'FullStack / Chief Technology Officer (CTO)': 'all4uLead',
 	'FullStack Web Developer': 'hoteligyDev',
 	'FrontEnd Web Developer': 'gfticDev',
+	'FrontEnd & Web Developer': 'gfticDev',
 	'FullStack Web Developer (practice)': 'boomeralingDev',
 	'FullStack Web Developer (Internship)': 'boomeralingDev'
 }
@@ -23,15 +25,21 @@ const academicKeyMap: Record<string, string> = {
 }
 
 const getJobTitle = (job: string, company: string) => {
+	if (company === 'All4U (Hoteligy)' || company === 'All4U') return t('resume.jobs.all4uLead.job')
 	if (company === 'RefineriaWeb') return t('resume.jobs.refineriaDev.job')
 	if (company === 'Boomeraling') return t('resume.jobs.boomeralingDev.job')
+	if (company === 'GF-tic') return t('resume.jobs.gfticDev.job')
+	if (company === 'Hoteligy') return t('resume.jobs.hoteligyDev.job')
 	if (jobKeyMap[job]) return t(`resume.jobs.${jobKeyMap[job]}.job`)
 	return job
 }
 
 const getJobDescription = (job: string, company: string, fallback: string) => {
+	if (company === 'All4U (Hoteligy)' || company === 'All4U') return t('resume.jobs.all4uLead.description')
 	if (company === 'RefineriaWeb') return t('resume.jobs.refineriaDev.description')
 	if (company === 'Boomeraling') return t('resume.jobs.boomeralingDev.description')
+	if (company === 'GF-tic') return t('resume.jobs.gfticDev.description')
+	if (company === 'Hoteligy') return t('resume.jobs.hoteligyDev.description')
 	if (jobKeyMap[job]) return t(`resume.jobs.${jobKeyMap[job]}.description`)
 	return fallback
 }
@@ -109,8 +117,9 @@ const formatDisplayDate = (dateStr: string) => {
 			<h3 class="title-tag">{{ t('resume.academicTitle') }}</h3>
 			<ul class="academic-timeline-content">
 				<li
-					v-for="{ name, description, date_start, date_end } in jsonData.academic_trajectory"
+					v-for="({ name, description, date_start, date_end }, index) in jsonData.academic_trajectory"
 					:key="name"
+					:data-number="index + 1"
 				>
 					<strong>{{ getAcademicName(name) }}</strong>
 					<p v-if="getAcademicDesc(name, description)" class="academic-desc">
@@ -238,6 +247,18 @@ const formatDisplayDate = (dateStr: string) => {
 		small {
 			color: var(--link-color);
 			font-weight: 600;
+		}
+		li::before {
+			content: attr(data-number);
+			position: absolute;
+			top: -15px;
+			left: 50%;
+			transform: translateX(-50%);
+			font-size: 7rem;
+			color: var(--link-background-color);
+			opacity: 0.25;
+			z-index: 1;
+			line-height: 1;
 		}
 	}
 }
