@@ -24,6 +24,8 @@ export default {
     quote: "Kanban, Scrum, KISS... la metodología es una herramienta, no una regla. Siempre debe ser flexible y adaptarse a las necesidades específicas del proyecto.",
     author: "Rommel García Coronado",
     experienceSummary: "Desarrollador Web con más de {academicYears} años de experiencia combinada: {professionalYears} años en el sector profesional y {learningYears} años de aprendizaje académico y proyectos personales.",
+    topSkills: ["Vue 3", "React", "Node.js", "PHP / Laravel", "AWS"],
+    viewFullResume: "Ver experiencia completa",
     educationTitle: "🧑‍🎓 Formación Profesional como Desarrollador de Aplicaciones Web 👨‍💻",
     fullstackTitle: "$: Desarrollador FullStack",
     fullstackDesc: "Experiencia en servidores Apache, Linux y despliegues. Actualmente enfocado en arquitecturas serverless y aplicaciones modernas en la nube.",
@@ -102,31 +104,86 @@ export default {
   },
   knowledge: {
     title: "Dominio Tecnológico",
-    subtitle: "Conocimientos Técnicos",
-    proMode: "💼 Modo Profesional",
-    dndMode: "📜 Grimorio D&D / TCG",
-    dndBanner: "✦ Grimorio de Habilidades & Hechizos ✦",
-    level: "Nivel",
-    type: "Tipo",
-    features: "Características",
-    projects: "Proyectos",
-    searchPlaceholder: "Buscar tecnologías o habilidades...",
-    levels: {
-      expert: "Experto",
-      advanced: "Avanzado",
-      intermediate: "Intermedio",
-      beginner: "Principiante"
-    },
-    types: {
-      artifact: "Artefacto",
-      spell: "Conjuro",
-      creature: "Criatura",
-      trap: "Trampa",
-      utility: "Utilidad",
-      enhancement: "Mejora",
-      language: "Lenguaje",
-      framework: "Framework",
-      tool: "Herramienta"
+    subtitle: "Conocimientos Técnicos & Especialidades",
+    searchPlaceholder: "$: Filtrar por tecnología, habilidad o concepto...",
+    searchAriaLabel: "Buscar en áreas de conocimiento y tecnologías",
+    clearFiltersAriaLabel: "Limpiar filtros",
+    quickTagsAriaLabel: "Filtros rápidos de tecnologías",
+    allFilter: "Todos",
+    domainsCount: "{count} áreas de dominio",
+    domainsCountOne: "{count} área de dominio",
+    filterByTech: "Filtrar por {tech}",
+    emptyState: "$: No se encontraron especialidades para el filtro actual.",
+    resetFilters: "Restablecer filtros",
+    domains: {
+      techLead: {
+        role: "Tech Lead & Arquitectura de Software",
+        subtitle: "Liderazgo Técnico & Migraciones",
+        badge: "Arquitectura & Gestión",
+        description: "Diseño y ejecución de planes de migración desde código legacy hacia arquitecturas a medida. Coordinación de equipos de desarrollo, comunicación fluida con stakeholders y propietarios de producto, y despliegue de soluciones seguras con mitigación de fraude, bots y ciberataques.",
+        competenciesTitle: "Competencias Clave:",
+        competencies: [
+          "Arquitectura de Software",
+          "Liderazgo de Equipos Dev",
+          "Planes de Migración Legacy",
+          "Mitigación Anti-Fraude & Bots",
+          "Sprint Planning & Metodologías Ágiles",
+          "Code Review & Buenas Prácticas"
+        ],
+        techsTitle: "Tecnologías & Entornos:",
+        techs: ["AWS", "Hetzner", "Node.js", "Docker", "Git", "CI/CD", "Scrum / Kanban"]
+      },
+      frontend: {
+        role: "Desarrollo Frontend & Sistemas de Diseño",
+        subtitle: "Interfaces Reactivas & Accesibilidad Real",
+        badge: "Frontend & UI/UX",
+        description: "Creación de aplicaciones web SPA reactivas, accesibles y enfocadas en usabilidad real a prueba de fricción. Dominio profundo de sistemas de componentes en Vue.js y React, maquetación CSS artesanal, optimización de rendimiento y arquitecturas de estado fluidas.",
+        competenciesTitle: "Competencias Clave:",
+        competencies: [
+          "Vue 3 (Composition API)",
+          "React & Ecosistema SPA",
+          "Accesibilidad Web (WCAG AAA)",
+          "Maquetación CSS3 / SCSS Artesanal",
+          "Gestión de Estado (Pinia / Redux)",
+          "Optimización de Rendimiento Web"
+        ],
+        techsTitle: "Tecnologías & Herramientas:",
+        techs: ["Vue 3", "React", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "SCSS", "Pinia", "Vite"]
+      },
+      backend: {
+        role: "Ingeniería Backend, APIs & Modelado de Datos",
+        subtitle: "Lógica de Servidor & Arquitectura MVC",
+        badge: "Backend & Datos",
+        description: "Desarrollo de servicios robustos basados en arquitectura MVC y diseño de APIs REST desacopladas. Modelado de bases de datos relacionales SQL, lógica de negocio compleja para plataformas de eventos y monetización, e integración de pasarelas de pago.",
+        competenciesTitle: "Competencias Clave:",
+        competencies: [
+          "Arquitectura MVC",
+          "Diseño de APIs REST Desacopladas",
+          "Modelado Relacional de Datos",
+          "Integración de Pasarelas de Pago",
+          "Lógica de Monetización & Negocio",
+          "Testing Unitario & Calidad"
+        ],
+        techsTitle: "Tecnologías & Frameworks:",
+        techs: ["PHP", "Laravel", "CakePHP", "Node.js", "MySQL", "Express", "OctoberCMS", "Jest"]
+      },
+      devops: {
+        role: "DevOps, Infraestructura & Soporte Técnico",
+        subtitle: "Servidores, Redes & Automatización",
+        badge: "Cloud & Sistemas",
+        description: "Administración de servidores Linux y Windows, configuración de DNS y seguridad perimetral con Cloudflare, y despliegues en la nube (Hetzner, AWS). Resolución autónoma de problemas de bajo nivel y modernización e integración de APIs de terceros.",
+        competenciesTitle: "Competencias Clave:",
+        competencies: [
+          "Administración Linux & Windows Server",
+          "Cloudflare (DNS, WAF & Seguridad)",
+          "Infraestructura Hetzner & AWS",
+          "Integración de APIs (HereMaps, Traccar)",
+          "Diagnóstico & Soporte Técnico",
+          "Flujos Asistidos por IA & Agentes"
+        ],
+        techsTitle: "Infraestructura & Herramientas:",
+        techs: ["Linux / Bash", "Cloudflare", "Hetzner", "AWS", "HereMaps API", "Traccar API", "Apache / NGINX", "IA & Agentes"]
+      }
     }
   },
   portfolio: {

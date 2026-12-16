@@ -1,391 +1,474 @@
 <script setup lang="ts">
-	import simplebar from 'simplebar-vue';
-	import heroMenu from '@/components/hero/heroMenu.vue';
-	import HeroAccordionMenu from '@/components/hero/heroAccordionMenu.vue'
-	import jsondata from '@/assets/data_knowledges_cards.json'
-	import { ref, onMounted } from 'vue'
-	import { toggleHeight, setupToggleHeightOnClick } from '@/assets/erre-web-helpers/src/helpers/toggleHeight.js';
+import { ref, computed } from 'vue'
+import { useI18n } from '@/i18n'
 
-	const activeIndex = ref<number | undefined>(undefined)
-	const jsonData = jsondata;
+const { t, tm } = useI18n()
 
-	const sections = [
-		{
-			title: 'Frontend',
-			subtitle: 'Vue, React, Svelte',
-			items: ['Vue 3', 'React 18', 'SvelteKit']
-		},
-		{
-			title: 'Backend',
-			subtitle: 'Node, Laravel',
-			items: ['Laravel 9', 'Express', 'Bun']
-		},
-		{
-			title: 'Frontend',
-			subtitle: 'Vue, React, Svelte',
-			items: ['Vue 3', 'React 18', 'SvelteKit']
-		},
-		{
-			title: 'Backend',
-			subtitle: 'Node, Laravel',
-			items: ['Laravel 9', 'Express', 'Bun']
-		},
-		{
-			title: 'Frontend',
-			subtitle: 'Vue, React, Svelte',
-			items: ['Vue 3', 'React 18', 'SvelteKit']
-		},
-		{
-			title: 'Backend',
-			subtitle: 'Node, Laravel',
-			items: ['Laravel 9', 'Express', 'Bun']
-		}
-	]
+const searchQuery = ref('')
+const selectedTag = ref('')
 
-	// onMounted(() => {
-	// 	setupToggleHeightOnClick();
-	// });
+interface DomainData {
+	id: string
+	icon: string
+	code: 'techLead' | 'frontend' | 'backend' | 'devops'
+}
 
-	const mapJsonToHeroAccordion = (categories: any[]) => {
-		return categories.map((category: any) => ({
-			title: category.name,
-			subtitle: category.description,
-			items: category.cards.map((card: any) => {
-				return {
-					name: card.name,
-					description: card.description,
-					level: card.level,
-					quote: Array.isArray(card.quote) ? card.quote.join(' / ') : card.quote,
-					type: card.type,
-					tcg_type: card.tcg_type,
-					id: card.id,
-					tags: card.tags || [],
-					features: card.features || card.strengths || [],
-					icon: card.icon || null,
-					stats: card.stats || {},
-					projects: card.projects || [],
-					interactions: card.interactions || {}
-				}
-			}),
-			theme: category.tcg_theme // si necesitas usarlo para color u otro prop extendido
-		}))
+const domainKeys: DomainData[] = [
+	{ id: 'techLead', icon: '🛡️', code: 'techLead' },
+	{ id: 'frontend', icon: '🪄', code: 'frontend' },
+	{ id: 'backend', icon: '⚙️', code: 'backend' },
+	{ id: 'devops', icon: '🧭', code: 'devops' }
+]
+
+const quickFilterTags = [
+	'Vue 3',
+	'React',
+	'TypeScript',
+	'PHP',
+	'AWS',
+	'Hetzner',
+	'Docker',
+	'Linux',
+	'Cloudflare',
+	'Arquitectura'
+]
+
+const filteredDomains = computed(() => {
+	const query = searchQuery.value.toLowerCase().trim()
+	const tag = selectedTag.value.toLowerCase().trim()
+
+	return domainKeys.filter((domain) => {
+		const role = (t(`knowledge.domains.${domain.code}.role`) || '').toLowerCase()
+		const subtitle = (t(`knowledge.domains.${domain.code}.subtitle`) || '').toLowerCase()
+		const badge = (t(`knowledge.domains.${domain.code}.badge`) || '').toLowerCase()
+		const description = (t(`knowledge.domains.${domain.code}.description`) || '').toLowerCase()
+		
+		// Competencies and techs array text
+		const compList = tm<string[]>(`knowledge.domains.${domain.code}.competencies`) || []
+		const compText = Array.isArray(compList) ? compList.join(' ').toLowerCase() : ''
+		const techList = tm<string[]>(`knowledge.domains.${domain.code}.techs`) || []
+		const techText = Array.isArray(techList) ? techList.join(' ').toLowerCase() : ''
+
+		const allContent = `${role} ${subtitle} ${badge} ${description} ${compText} ${techText}`
+
+		const matchesQuery = !query || allContent.includes(query)
+		const matchesTag = !tag || allContent.includes(tag)
+
+		return matchesQuery && matchesTag
+	})
+})
+
+const selectFilterTag = (tag: string) => {
+	if (selectedTag.value === tag) {
+		selectedTag.value = ''
+	} else {
+		selectedTag.value = tag
 	}
-	const accordionData = mapJsonToHeroAccordion(jsondata.tech_stack_cards.categories)
+}
+
+const clearFilters = () => {
+	searchQuery.value = ''
+	selectedTag.value = ''
+}
 </script>
+
 <template>
-	<section role="region" aria-labelledby="knowledge-title" lang="es" class="knowledge-section">
-		<header class="title-tag" role="banner">
-			<h1 id="knowledge-title" class="text-body1">
-				Dominio Tecnológico
-			</h1>
-			<p class="text-body2" aria-hidden="true">
-				Conocimientos Técnicos
+	<section class="knowledge-section" aria-labelledby="knowledge-title">
+		<header class="title-tag">
+			<h2 id="knowledge-title" class="text-body1 title-tag-text">
+				{{ t('knowledge.title') }}
+			</h2>
+			<p class="text-body2 title-tag-text">
+				{{ t('knowledge.subtitle') }}
 			</p>
 		</header>
-		<simplebar :autoHide="false" class="simplebar-width">
-			<!-- 
-			<div class="hero-content">
 
-				<hero-menu
-					v-for="({ name, description, tcg_theme, cards }, index) in jsonData.tech_stack_cards.categories"
-					:title="name" :cards="cards" :description="description" />
+		<!-- Search & Quick Filters Bar -->
+		<div class="knowledge-filter-bar">
+			<div class="search-input-wrapper">
+				<span class="search-prompt" aria-hidden="true">$:</span>
+				<input
+					v-model="searchQuery"
+					type="text"
+					class="search-input"
+					:placeholder="t('knowledge.searchPlaceholder')"
+					:aria-label="t('knowledge.searchAriaLabel')"
+				/>
+				<button
+					v-if="searchQuery || selectedTag"
+					type="button"
+					class="clear-search-btn"
+					:aria-label="t('knowledge.clearFiltersAriaLabel')"
+					@click="clearFilters"
+				>
+					✕
+				</button>
 			</div>
-			-->
 
-			<div class="hero-accordion-menu">
-				<HeroAccordionMenu v-for="(section, index) in accordionData" :key="index" v-model="activeIndex"
-					:index="index" :title="section.title" :subtitle="section.subtitle" height="75svh" direction="row"
-					class="" cardClass="accordion-card">
-					<template #body>
-						<div class="hero-accordion-body-content">
-
-
-							<div :id="item.id + '-' + item.level" v-for="(item) in section.items"
-								v-on:click.prevent="toggleHeight(($event.currentTarget as HTMLElement | null)?.querySelector('.accordion-details'))"
-								class="hero-accordion-body-content-items">
-								<h4>
-									<span>
-										{{ item.name }} <span class="material-symbols-outlined">touch_app</span>
-									</span>
-								</h4>
-								<div class="accordion-details is-collapsed">
-									<p>
-										<small>
-											{{ item.type }}
-										</small> |
-										<small>{{ item.level }} </small> |
-										<small v-for="(name) in item.features">
-											<span style="display: inline-block;">
-												{{ name }} -
-											</span>
-										</small>
-									</p>
-									<hr />
-									<p>
-
-										{{ item.description }}
-									</p>
-									<!-- <p>
-							<small v-for="(name) in item.tags">
-								{{ name }} -
-							</small>
-						</p> -->
-									<p>
-
-									</p>
-									<!-- <p>
-							{{ item.icon }}
-						</p>
-						<p>
-							{{ item.stats }}
-						</p> -->
-									<p>
-										<small v-for="(name) in item.projects">
-											{{ name ?? "" }} -
-										</small>
-									</p>
-									<!-- <p>
-							{{ item.interactions }}
-						</p> -->
-								</div>
-								<hr><br>
-							</div>
-						</div>
-					</template>
-					<template #footer>
-					</template>
-				</HeroAccordionMenu>
+			<div class="quick-tags" role="toolbar" :aria-label="t('knowledge.quickTagsAriaLabel')">
+				<button
+					type="button"
+					class="filter-tag-btn"
+					:class="{ active: selectedTag === '' }"
+					@click="selectedTag = ''"
+				>
+					{{ t('knowledge.allFilter') }}
+				</button>
+				<button
+					v-for="tag in quickFilterTags"
+					:key="tag"
+					type="button"
+					class="filter-tag-btn"
+					:class="{ active: selectedTag.toLowerCase() === tag.toLowerCase() }"
+					@click="selectFilterTag(tag)"
+				>
+					{{ tag }}
+				</button>
 			</div>
-		</simplebar>
+		</div>
+
+		<p v-if="searchQuery || selectedTag" class="domains-count" aria-live="polite">
+			{{ t(filteredDomains.length === 1 ? 'knowledge.domainsCountOne' : 'knowledge.domainsCount', { count: filteredDomains.length }) }}
+		</p>
+
+		<!-- Domains Grid -->
+		<div class="domains-grid">
+			<article
+				v-for="domain in filteredDomains"
+				:key="domain.id"
+				class="domain-card"
+			>
+				<header class="domain-card-header">
+					<div class="domain-header-top">
+						<span class="domain-icon" aria-hidden="true">{{ domain.icon }}</span>
+						<span class="domain-badge">{{ t(`knowledge.domains.${domain.code}.badge`) }}</span>
+					</div>
+					<h3 class="domain-title">{{ t(`knowledge.domains.${domain.code}.role`) }}</h3>
+					<p class="domain-subtitle">{{ t(`knowledge.domains.${domain.code}.subtitle`) }}</p>
+				</header>
+
+				<p class="domain-desc">
+					{{ t(`knowledge.domains.${domain.code}.description`) }}
+				</p>
+
+				<div class="domain-section">
+					<h4 class="section-label">
+						{{ t(`knowledge.domains.${domain.code}.competenciesTitle`) }}
+					</h4>
+					<ul class="competencies-list">
+						<li
+							v-for="(comp, idx) in (tm<string[]>(`knowledge.domains.${domain.code}.competencies`) || [])"
+							:key="idx"
+							class="competency-item"
+						>
+							<span class="check-icon" aria-hidden="true">✓</span>
+							<span>{{ comp }}</span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="domain-section domain-techs">
+					<h4 class="section-label">
+						{{ t(`knowledge.domains.${domain.code}.techsTitle`) }}
+					</h4>
+					<div class="tech-pills-wrap">
+						<button
+							v-for="tech in (tm<string[]>(`knowledge.domains.${domain.code}.techs`) || [])"
+							:key="tech"
+							type="button"
+							class="tech-pill tech-pill-btn"
+							:class="{ 'is-selected': selectedTag.toLowerCase() === tech.toLowerCase() || (searchQuery && tech.toLowerCase().includes(searchQuery.toLowerCase())) }"
+							:title="t('knowledge.filterByTech', { tech })"
+							@click="selectFilterTag(tech)"
+						>
+							{{ tech }}
+						</button>
+					</div>
+				</div>
+			</article>
+		</div>
+
+		<!-- Empty Search State -->
+		<div v-if="filteredDomains.length === 0" class="empty-state">
+			<p>
+				<code>{{ t('knowledge.emptyState') }}</code>
+			</p>
+			<button type="button" class="reset-btn" @click="clearFilters">
+				{{ t('knowledge.resetFilters') }}
+			</button>
+		</div>
 	</section>
 </template>
+
 <style scoped lang="scss">
-.is-collapsed {
-	overflow: hidden;
-	height: 0;
-}
-
-.hero-accordion-menu {
-	display: flex;
-	// overflow-x: auto;
-	scroll-behavior: smooth;
-	/* Hace el scroll más suave */
-	scroll-snap-type: x mandatory;
-	gap: 12px;
-	padding-block: 1rem;
-	padding-right: 2rem;
-	padding-left: 0rem;
-	margin-top: 1rem;
-	margin-bottom: 2rem;
-	// transform: translateX(-15px);
-	transition: all 0.75s ease-in-out;
-
-	&.visible {
-		padding-left: 2rem;
-		transform: translateX(0px);
-	}
-}
-
-.hero-content {
-	display: flex;
-	flex-direction: row;
-	// justify-content: center;
-	align-items: center;
-	// flex-wrap: wrap;
-	width: 100%;
-	gap: 16px;
-
-	min-height: 60svh;
-	height: 97svh;
-	max-height: 97svh;
-
-	// @media (min-width: 600px) {
-	// 	flex-flow: row wrap;
-	// }
-}
-
-.accordion-card {
-	background: var(--text-color-opacity);
-	color: var(--background-color);
+.knowledge-section {
 	display: flex;
 	flex-direction: column;
+	gap: 1.5rem;
 }
 
-.accordion-details {
+.knowledge-filter-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.search-input-wrapper {
+	display: flex;
+	align-items: center;
+	background: var(--background-color-opacity);
+	border: 1px solid var(--text-color-opacity);
+	padding: 0.5rem 0.85rem;
+	border-radius: 2px;
+	box-shadow: 1px 1px 1px 1px var(--text-color-opacity);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+	&:focus-within {
+		border-color: var(--link-color);
+		box-shadow: 0 0 0 2px var(--link-background-color-opacity);
+	}
+
+	.search-prompt {
+		font-family: monospace;
+		font-size: 1rem;
+		font-weight: 700;
+		color: var(--link-color);
+		margin-right: 0.5rem;
+		user-select: none;
+	}
+
+	.search-input {
+		flex: 1;
+		background: transparent;
+		border: none;
+		outline: none;
+		color: var(--text-color);
+		font-size: 0.95rem;
+		font-family: inherit;
+
+		&::placeholder {
+			color: var(--text-color-opacity);
+			opacity: 0.7;
+		}
+	}
+
+	.clear-search-btn {
+		background: transparent;
+		border: none;
+		color: var(--text-color-opacity);
+		font-size: 0.9rem;
+		cursor: pointer;
+		padding: 2px 6px;
+		margin: 0;
+
+		&:hover {
+			color: var(--link-color);
+		}
+	}
+}
+
+.quick-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.filter-tag-btn {
 	background: var(--text-color-opacity);
-	border-radius: 8px;
-	padding-top: 0.5rem;
-	padding-bottom: 0.5rem;
-}
-
-.hero-accordion-body-content {
-	overflow: auto;
-}
-
-.hero-accordion-body-content-items {
-	cursor: pointer;
-}
-
-.simplebar-height {
-	max-height: 60vh;
-}
-
-section {
-	position: relative;
-	overflow: hidden;
-	background: var(--background-color);
 	color: var(--text-color);
+	border: 1px solid var(--text-color-opacity);
+	padding: 3px 10px;
+	font-size: 0.8rem;
+	font-family: inherit;
+	cursor: pointer;
+	border-radius: 2px;
+	transition: all 0.2s ease;
 
-	.resume-content {
-		margin-top: 1rem;
-		margin-bottom: 1rem;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 2rem;
+	&:hover {
+		border-color: var(--link-color);
+		color: var(--link-color);
+		background-color: var(--link-background-color-opacity);
+	}
 
-		@media (min-width: 1200px) {
-			grid-template-columns: repeat(2, 1fr);
-		}
+	&.active {
+		background: var(--text-color);
+		color: var(--background-color) !important;
+		border-color: var(--text-color);
+		font-weight: 700;
+	}
+}
 
-		@media (min-width: 900px) and (max-width: 1199px) {
-			grid-template-columns: repeat(2, 1fr);
-		}
+.domains-count {
+	margin: 0;
+	font-size: 0.8rem;
+	font-family: monospace;
+	color: var(--text-color-opacity);
+}
 
-		@media (max-width: 899px) {
-			grid-template-columns: 1fr;
-		}
+.domains-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 1.5rem;
 
-		.resume-item {
-			border: 2px solid hsl(120deg 85% 24%);
-			border-radius: 8px;
-			position: relative;
-			overflow: hidden;
-			width: 100%;
-			padding: 1.5rem;
-			background: var(--background-color);
+	@media (max-width: 480px) {
+		grid-template-columns: 1fr;
+	}
+}
 
-			&::before {
-				content: "";
-				position: absolute;
-				top: 0;
-				left: 0;
-				right: 0;
-				bottom: 0;
-				background: var(--text-color-opacity);
-				opacity: 0.1;
-				z-index: 0;
-			}
+.domain-card {
+	border: 1px solid var(--text-color-opacity);
+	box-shadow: 1px 1px 1px 1px var(--text-color-opacity);
+	background-color: var(--background-color-opacity);
+	color: var(--text-color);
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.1rem;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
-			h2 {
+	&:hover {
+		border-color: var(--link-color);
+		transform: translateY(-2px);
+		box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+	}
+
+	&-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		border-bottom: 1px solid var(--text-color-opacity);
+		padding-bottom: 0.85rem;
+
+		.domain-header-top {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 0.25rem;
+
+			.domain-icon {
 				font-size: 1.5rem;
-				line-height: 1.2;
+			}
+
+			.domain-badge {
+				font-size: 0.72rem;
+				font-weight: 700;
+				font-family: monospace;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				padding: 2px 8px;
+				background: var(--text-color-opacity);
 				color: var(--text-color);
-				margin-bottom: 0.5rem;
-				position: relative;
-				z-index: 1;
+				border: 1px solid var(--text-color-opacity);
+				border-radius: 2px;
 			}
+		}
 
-			small {
-				font-style: italic;
-				color: var(--text-color-opacity);
-				font-size: 0.9rem;
-				display: block;
-				margin-bottom: 1.5rem;
-			}
+		.domain-title {
+			margin: 0;
+			font-size: 1.2rem;
+			font-weight: 700;
+			color: var(--text-color);
+			line-height: 1.3;
+		}
 
-			ul {
-				counter-reset: item;
-				list-style: none;
-				padding-left: 0.5rem;
+		.domain-subtitle {
+			margin: 0;
+			font-size: 0.85rem;
+			color: var(--link-color);
+			font-weight: 600;
+		}
+	}
 
-				li {
-					position: relative;
-					padding-left: 1.25rem;
-					margin-bottom: 1.25rem;
-					min-height: 2rem;
+	.domain-desc {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.55;
+		color: var(--text-color);
+		opacity: 0.92;
+	}
 
-					&::before {
-						content: counter(item) ".";
-						counter-increment: item;
-						color: hsl(120deg 85% 24%);
-						font-weight: bold;
-						position: absolute;
-						left: 0;
-						font-size: 0.9rem;
-						line-height: 1.2;
-						padding-left: 0.25rem;
-					}
+	.domain-section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
 
-					ul {
-						padding-top: 1rem;
-						line-height: 1.5;
+		.section-label {
+			margin: 0;
+			font-size: 0.82rem;
+			font-weight: 700;
+			font-family: monospace;
+			color: var(--text-color-opacity);
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+		}
+	}
 
-						li {
-							margin-bottom: 1rem;
-							min-height: 2rem;
+	.competencies-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
 
-							span {
-								display: inline-block;
-								padding: 0.5rem 1rem;
-								margin-right: 0.75rem;
-								margin-bottom: 0.5rem;
-								color: hsl(0deg 0% 100%);
-								background: hsl(120deg 85% 4%);
-								transition: all 0.3s ease;
-								font-size: 0.95rem;
-								border-radius: 4px;
-								position: relative;
-								z-index: 1;
-								min-width: 8rem;
-								text-align: center;
+		.competency-item {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.5rem;
+			font-size: 0.88rem;
+			line-height: 1.4;
+			color: var(--text-color);
 
-								&.resume-item__select {
-									color: hsl(0deg 0% 100%);
-									background: hsl(120deg 85% 24%);
-									transform: scale(1.05);
-									box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-									font-weight: bold;
-								}
-
-								&:hover {
-									transform: scale(1.02);
-									background: hsl(120deg 85% 14%);
-									box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-									font-weight: bold;
-								}
-
-								&:focus {
-									outline: 2px solid hsl(120deg 85% 24%);
-									outline-offset: 2px;
-									background: hsl(120deg 85% 14%);
-								}
-							}
-						}
-					}
-				}
+			.check-icon {
+				color: var(--link-color);
+				font-weight: 700;
+				font-size: 0.85rem;
 			}
 		}
 	}
 
-	@media (max-width: 768px) {
-		.resume-content {
-			grid-template-columns: 1fr;
-		}
+	.tech-pills-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
 
-		.resume-item {
-			padding: 1.25rem;
-		}
+		.tech-pill-btn {
+			cursor: pointer;
+			margin: 0;
 
-		h2 {
-			font-size: 1.25rem;
+			&.is-selected {
+				background-color: var(--link-background-color-opacity);
+				color: var(--link-color);
+				border-color: var(--link-color);
+				font-weight: 700;
+			}
 		}
+	}
+}
 
-		h3 {
-			font-size: 1.1rem;
-		}
+.empty-state {
+	padding: 2.5rem 1rem;
+	text-align: center;
+	border: 1px dashed var(--text-color-opacity);
+	background: var(--background-color-opacity);
 
-		span {
-			font-size: 0.875rem;
+	p {
+		margin: 0 0 1rem;
+		color: var(--text-color);
+	}
+
+	.reset-btn {
+		background: var(--text-color);
+		color: var(--background-color);
+		border: none;
+		padding: 6px 14px;
+		font-weight: 600;
+		cursor: pointer;
+		border-radius: 2px;
+
+		&:hover {
+			background: var(--link-color);
+			color: var(--background-color);
 		}
 	}
 }

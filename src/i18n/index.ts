@@ -81,11 +81,36 @@ export function t(path: string, params?: Record<string, string | number>): strin
   return current;
 }
 
+export function tm<T = any>(path: string): T {
+  const keys = path.split('.');
+  let current: any = messages[currentLocale.value];
+  
+  for (const key of keys) {
+    if (current && typeof current === 'object' && key in current) {
+      current = current[key];
+    } else {
+      let fallbackCurrent: any = messages.es;
+      for (const fKey of keys) {
+        if (fallbackCurrent && typeof fallbackCurrent === 'object' && fKey in fallbackCurrent) {
+          fallbackCurrent = fallbackCurrent[fKey];
+        } else {
+          return [] as unknown as T;
+        }
+      }
+      current = fallbackCurrent;
+      break;
+    }
+  }
+
+  return current as T;
+}
+
 export function useI18n() {
   return {
     locale: computed(() => currentLocale.value),
     setLocale,
     toggleLocale,
-    t
+    t,
+    tm
   };
 }

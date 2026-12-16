@@ -5,7 +5,7 @@ import AccordionItem from '@/components/elements/AccordionItem.vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from '@/i18n'
 
-const { t } = useI18n()
+const { t, tm } = useI18n()
 const jsonData = jsondata
 
 const totalYears = ref(0)
@@ -66,6 +66,15 @@ function monthDiff(start: Date, end: Date): number {
 				</p>
 				<cite>{{ t('aboutMe.author') }}</cite>
 			</blockquote>
+		</div>
+
+		<div class="quick-facts" aria-label="Resumen rápido / Quick summary">
+			<div class="quick-facts-skills">
+				<span v-for="skill in (tm<string[]>('aboutMe.topSkills') || [])" :key="skill" class="skill-chip">
+					{{ skill }}
+				</span>
+			</div>
+			<a href="#elResume" class="quick-facts-cta">{{ t('aboutMe.viewFullResume') }} →</a>
 		</div>
 
 		<p class="text-body2">
@@ -150,6 +159,42 @@ function monthDiff(start: Date, end: Date): number {
 </template>
 
 <style scoped lang="scss">
+.quick-facts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0.5rem 0 1rem;
+}
+
+.quick-facts-skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.skill-chip {
+	font-size: 0.8rem;
+	font-weight: 600;
+	padding: 3px 10px;
+	border: 1px solid var(--text-color-opacity);
+	border-radius: 2px;
+	background: var(--text-color-opacity);
+	color: var(--text-color);
+}
+
+.quick-facts-cta {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--link-color);
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}
+
 .simplebar-height {
 	max-height: 60vh;
 }

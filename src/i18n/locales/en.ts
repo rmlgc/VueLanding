@@ -24,6 +24,8 @@ export default {
     quote: "Kanban, Scrum, KISS... methodology is a tool, not a rule. It must always be flexible and adapt to the specific needs of the project.",
     author: "Rommel Garcia Coronado",
     experienceSummary: "Web Developer with {academicYears}+ years of combined experience: {professionalYears} years in the professional industry and {learningYears} years of academic training and personal projects.",
+    topSkills: ["Vue 3", "React", "Node.js", "PHP / Laravel", "AWS"],
+    viewFullResume: "View full resume",
     educationTitle: "🧑‍🎓 Professional Formation Grade as Web Application Developer 👨‍💻",
     fullstackTitle: "$: FullStack Web Developer",
     fullstackDesc: "Experienced with Apache servers, Linux environments, and CI/CD pipelines. Currently exploring serverless architectures and cloud deployments.",
@@ -101,32 +103,87 @@ export default {
     }
   },
   knowledge: {
-    title: "Tech Stack & Skills",
-    subtitle: "Technical Knowledge",
-    proMode: "💼 Professional View",
-    dndMode: "📜 D&D Spellbook / TCG",
-    dndBanner: "✦ Spellbook of Skills & Enchantments ✦",
-    level: "Level",
-    type: "Type",
-    features: "Features",
-    projects: "Projects",
-    searchPlaceholder: "Search technologies or skills...",
-    levels: {
-      expert: "Expert",
-      advanced: "Advanced",
-      intermediate: "Intermediate",
-      beginner: "Beginner"
-    },
-    types: {
-      artifact: "Artifact",
-      spell: "Spell",
-      creature: "Creature",
-      trap: "Trap",
-      utility: "Utility",
-      enhancement: "Enhancement",
-      language: "Language",
-      framework: "Framework",
-      tool: "Tool"
+    title: "Tech Domains & Specialties",
+    subtitle: "Technical Expertise & Impact Areas",
+    searchPlaceholder: "$: Filter by technology, skill, or concept...",
+    searchAriaLabel: "Search knowledge domains and technologies",
+    clearFiltersAriaLabel: "Clear filters",
+    quickTagsAriaLabel: "Quick technology filters",
+    allFilter: "All",
+    domainsCount: "{count} domain areas",
+    domainsCountOne: "{count} domain area",
+    filterByTech: "Filter by {tech}",
+    emptyState: "$: No specialties found for the current filter.",
+    resetFilters: "Reset filters",
+    domains: {
+      techLead: {
+        role: "Tech Lead & Software Architecture",
+        subtitle: "Technical Leadership & Migrations",
+        badge: "Architecture & Leadership",
+        description: "Designing and executing migration strategies from legacy codebases to custom in-house architectures. Coordinating engineering teams, aligning with stakeholders and product owners, and securing platforms against fraud, bots, and cyber threats.",
+        competenciesTitle: "Core Competencies:",
+        competencies: [
+          "Software Architecture",
+          "Dev Team Leadership",
+          "Legacy Migration Strategies",
+          "Anti-Fraud & Bot Mitigation",
+          "Sprint Planning & Agile Methods",
+          "Code Review & Best Practices"
+        ],
+        techsTitle: "Environments & Tooling:",
+        techs: ["AWS", "Hetzner", "Node.js", "Docker", "Git", "CI/CD", "Scrum / Kanban"]
+      },
+      frontend: {
+        role: "Frontend Engineering & Design Systems",
+        subtitle: "Reactive Interfaces & Real-World A11y",
+        badge: "Frontend & UI/UX",
+        description: "Crafting accessible, reactive SPAs centered on friction-free usability. Deep expertise in Vue.js and React component architectures, handcrafted CSS, performance profiling, and resilient state management.",
+        competenciesTitle: "Core Competencies:",
+        competencies: [
+          "Vue 3 (Composition API)",
+          "React & SPA Ecosystem",
+          "Web Accessibility (WCAG AAA)",
+          "Handcrafted CSS3 / SCSS Layouts",
+          "State Management (Pinia / Redux)",
+          "Web Performance Optimization"
+        ],
+        techsTitle: "Technologies & Frameworks:",
+        techs: ["Vue 3", "React", "TypeScript", "JavaScript (ES6+)", "HTML5 / CSS3", "SCSS", "Pinia", "Vite"]
+      },
+      backend: {
+        role: "Backend Engineering, APIs & Data Modeling",
+        subtitle: "Server Logic & MVC Architecture",
+        badge: "Backend & Data",
+        description: "Developing robust services grounded in MVC architecture and decoupled REST API design. Relational SQL data modeling, complex business logic for event and monetization platforms, and payment gateway integrations.",
+        competenciesTitle: "Core Competencies:",
+        competencies: [
+          "MVC Architecture",
+          "Decoupled REST API Design",
+          "Relational Data Modeling",
+          "Payment Gateway Integration",
+          "Monetization & Business Logic",
+          "Unit Testing & Code Quality"
+        ],
+        techsTitle: "Technologies & Tooling:",
+        techs: ["PHP", "Laravel", "CakePHP", "Node.js", "MySQL", "Express", "OctoberCMS", "Jest"]
+      },
+      devops: {
+        role: "DevOps, Cloud Infrastructure & IT Support",
+        subtitle: "Servers, Networking & Automation",
+        badge: "Cloud & Systems",
+        description: "Linux and Windows server administration, DNS management and edge security with Cloudflare, and cloud deployments (Hetzner, AWS). Low-level troubleshooting, legacy system modernization, and third-party API integration.",
+        competenciesTitle: "Core Competencies:",
+        competencies: [
+          "Linux & Windows Server Admin",
+          "Cloudflare (DNS, WAF & Security)",
+          "Hetzner & AWS Infrastructure",
+          "API Integration (HereMaps, Traccar)",
+          "Hardware & IT Troubleshooting",
+          "AI-Assisted Workflows & Agents"
+        ],
+        techsTitle: "Infrastructure & Tools:",
+        techs: ["Linux / Bash", "Cloudflare", "Hetzner", "AWS", "HereMaps API", "Traccar API", "Apache / NGINX", "AI & Agents"]
+      }
     }
   },
   portfolio: {

@@ -135,12 +135,12 @@ const formatDisplayDate = (dateStr: string) => {
 
 <style scoped lang="scss">
 .trajectory-timeline {
+	margin-bottom: 1.5rem;
+	
 	&-job {
 		display: flex;
 		min-height: 280px;
 		border-bottom: 1px solid var(--text-color-opacity);
-		margin-bottom: 1.5rem;
-		padding-bottom: 1.5rem;
 	}
 
 	&-date {
@@ -189,6 +189,8 @@ const formatDisplayDate = (dateStr: string) => {
 
 	&-content {
 		padding-left: 1.25rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
 		flex: 1;
 
 		h4 {
@@ -216,7 +218,7 @@ const formatDisplayDate = (dateStr: string) => {
 }
 
 .academic-timeline {
-	padding: 1rem 0;
+	padding: 0;
 
 	&-content {
 		width: 100%;
@@ -248,13 +250,17 @@ const formatDisplayDate = (dateStr: string) => {
 			color: var(--link-color);
 			font-weight: 600;
 		}
+		li {
+			margin-top: 0.5rem;
+			margin-bottom: 0;
+		}
 		li::before {
 			content: attr(data-number);
 			position: absolute;
-			top: -15px;
-			left: 50%;
+			bottom: 65%;
+			right: 2%;
 			transform: translateX(-50%);
-			font-size: 7rem;
+			font-size: 5rem;
 			color: var(--link-background-color);
 			opacity: 0.25;
 			z-index: 1;

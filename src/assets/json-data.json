@@ -8,10 +8,17 @@
             "date_end": "Present",
             "tech_stack": [
                 {
-                    "code": "react",
-                    "name": "React",
-                    "description": "Frontend library for building dynamic UIs in the social network architecture.",
-                    "short_description": "UI Components & State Management",
+                    "code": "javascript",
+                    "name": "JavaScript",
+                    "description": "Core logic for interactive hotel management systems.",
+                    "short_description": "Dynamic WebApps",
+                    "level": "intermediate"
+                },
+                {
+                    "code": "vue",
+                    "name": "Vue.js",
+                    "description": "Component-based architecture and state management for client apps.",
+                    "short_description": "Reactive SPAs",
                     "level": "advanced"
                 },
                 {
