@@ -1,14 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from '@/i18n'
+import { useContactMailto } from '@/composables/useContactMailto'
 
 const { t } = useI18n()
-
-const mailtoUrl = computed(() => {
-	const subject = encodeURIComponent(t('contact.emailSubject'))
-	const body = encodeURIComponent(t('contact.emailBody'))
-	return `mailto:rommelgarcia4b@gmail.com?subject=${subject}&body=${body}`
-})
+const mailtoUrl = useContactMailto()
 </script>
 
 <template>

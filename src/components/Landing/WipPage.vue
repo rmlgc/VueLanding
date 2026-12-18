@@ -29,10 +29,10 @@ const toggleWip = () => {
     </h1>
     <span class="material-symbols-outlined wip-icon" aria-hidden="true">touch_app</span>
 
-    <!-- Visual indicator to let the user know there is content to scroll down -->
-    <a href="#elAboutMe" class="scroll-down-hint" :aria-label="t('wip.scrollHint')" @click.stop>
+    <!-- This block now sits at the end of the page; the hint takes curious visitors back to the top -->
+    <a href="#" class="scroll-down-hint" :aria-label="t('wip.scrollHint')" @click.stop>
       <span class="scroll-text">{{ t('wip.scrollHint') }}</span>
-      <span class="material-symbols-outlined scroll-arrow" aria-hidden="true">keyboard_double_arrow_down</span>
+      <span class="material-symbols-outlined scroll-arrow" aria-hidden="true">keyboard_double_arrow_up</span>
     </a>
   </section>
 </template>

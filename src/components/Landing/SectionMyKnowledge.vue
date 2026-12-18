@@ -1,24 +1,12 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useI18n } from '@/i18n'
+import { KNOWLEDGE_DOMAIN_KEYS } from '@/composables/useKnowledgeDomains'
 
 const { t, tm } = useI18n()
 
 const searchQuery = ref('')
 const selectedTag = ref('')
-
-interface DomainData {
-	id: string
-	icon: string
-	code: 'techLead' | 'frontend' | 'backend' | 'devops'
-}
-
-const domainKeys: DomainData[] = [
-	{ id: 'techLead', icon: '🛡️', code: 'techLead' },
-	{ id: 'frontend', icon: '🪄', code: 'frontend' },
-	{ id: 'backend', icon: '⚙️', code: 'backend' },
-	{ id: 'devops', icon: '🧭', code: 'devops' }
-]
 
 const quickFilterTags = [
 	'Vue 3',
@@ -37,7 +25,7 @@ const filteredDomains = computed(() => {
 	const query = searchQuery.value.toLowerCase().trim()
 	const tag = selectedTag.value.toLowerCase().trim()
 
-	return domainKeys.filter((domain) => {
+	return KNOWLEDGE_DOMAIN_KEYS.filter((domain) => {
 		const role = (t(`knowledge.domains.${domain.code}.role`) || '').toLowerCase()
 		const subtitle = (t(`knowledge.domains.${domain.code}.subtitle`) || '').toLowerCase()
 		const badge = (t(`knowledge.domains.${domain.code}.badge`) || '').toLowerCase()

@@ -10,21 +10,26 @@ export default {
     switchLanguage: "Cambiar a inglés",
     currentLanguage: "ES",
     githubProfile: "Perfil de GitHub de Rommel",
-    linktreeProfile: "Enlaces y redes en Linktree de Rommel"
+    linktreeProfile: "Enlaces y redes en Linktree de Rommel",
+    emailCtaAriaLabel: "Enviar un correo a Rommel",
+    contentModeToggleAriaLabel: "Cambiar entre vista resumen y vista completa",
+    contentModeSummary: "Vista resumen",
+    contentModeFull: "Vista completa"
   },
   skipLink: "Saltar al contenido principal",
   wip: {
     title: "En Progreso",
     hint: "Haz clic para interactuar",
-    scrollHint: "Desplaza para explorar"
+    scrollHint: "Volver arriba"
   },
   aboutMe: {
     name: "Rommel:",
     role: "Senior Web Developer and Project Mentor",
     quote: "Kanban, Scrum, KISS... la metodología es una herramienta, no una regla. Siempre debe ser flexible y adaptarse a las necesidades específicas del proyecto.",
     author: "Rommel García Coronado",
-    experienceSummary: "Desarrollador Web con más de {academicYears} años de experiencia combinada: {professionalYears} años en el sector profesional y {learningYears} años de aprendizaje académico y proyectos personales.",
-    topSkills: ["Vue 3", "React", "Node.js", "PHP / Laravel", "AWS"],
+    experienceSummaryIntro: "Desarrollador Web con más de {academicYears} años de experiencia combinada: ",
+    experienceSummaryHighlight: "{professionalYears}+ años en el sector profesional",
+    experienceSummaryOutro: " y {learningYears} años de aprendizaje académico y proyectos personales.",
     viewFullResume: "Ver experiencia completa",
     educationTitle: "🧑‍🎓 Formación Profesional como Desarrollador de Aplicaciones Web 👨‍💻",
     fullstackTitle: "$: Desarrollador FullStack",
@@ -49,7 +54,13 @@ export default {
     jobs: {
       all4uLead: {
         job: "Tech Lead & FullStack Developer",
-        description: "Liderazgo técnico y arquitectura en la plataforma de monetización All4U. Planificación y ejecución de la migración desde un sistema legacy a una solución propia a medida, gestión del equipo de desarrollo, infraestructura y mitigación de fraude, bots y ciberataques."
+        description: "Liderazgo técnico y arquitectura en la plataforma de monetización All4U. Planificación y ejecución de la migración desde un sistema legacy a una solución propia a medida, gestión del equipo de desarrollo, infraestructura y mitigación de fraude, bots y ciberataques.",
+        bullets: [
+          "Lideré equipo de hasta 2 desarrolladores (reparto de tareas, revisión de PRs, integraciones) y gestión de servidores.",
+          "Migré y refactoricé una aplicación externa (CodeCanyon) en módulos propios de Laravel. Además, limpié cerca de un 40% de archivos duplicados en S3 y desacoplé integraciones como FingerprintJS y Pusher para optimizar costes y rendimiento.",
+          "Mantuve el código de terceros bajo extensión de clases, aplicando las actualizaciones del proveedor sin perder mis propias implementaciones —nuevas pasarelas de pago, listados y vistas específicas que requería la lógica de negocio— ni las correcciones detectadas antes de que el proveedor las solucionara en versiones posteriores.",
+          "Diseñé moderación de contenido en cascada (NSFWjs → Rekognition → Hive Moderation, reduciendo costes y falsos positivos) y un honeypot anti-fraude que detecta bots/scrapers de IA y tarjetas en rotación: sirve contenido falso, baja su score de confianza y los marca para revisión manual."
+        ]
       },
       hoteligyCto: {
         job: "Tech Lead & FullStack Developer",
@@ -57,15 +68,26 @@ export default {
       },
       hoteligyDev: {
         job: "FullStack Web Developer",
-        description: "Desarrollo de módulo e integración desacoplada de APIs de geolocalización y rastreo de flotas (Here Maps, Traccar) para ERP hotelero de gran escala en PHP, jQuery y Smarty."
+        description: "Desarrollo de módulo e integración desacoplada de APIs de geolocalización y rastreo de flotas (Here Maps, Traccar) para ERP hotelero de gran escala en PHP, jQuery y Smarty.",
+        bullets: [
+          "Integré Here Maps y Traccar en una GuestApp (web móvil y tótems OpenKiosk) para seguimiento de flotas hoteleras, desarrollada inicialmente para Oceans by H10 con arquitectura modular que luego se extendió a otros hoteles y a un módulo de traslado bajo demanda (tipo Uber interno)."
+        ]
       },
       gfticDev: {
         job: "FrontEnd & Web Developer",
-        description: "Mantenimiento de la aplicación web en Vue.js y optimización de UI/UX en plataformas y ERPs para el sector hotelero basadas en CakePHP."
+        description: "Mantenimiento de la aplicación web en Vue.js y optimización de UI/UX en plataformas y ERPs para el sector hotelero basadas en CakePHP.",
+        bullets: [
+          "Optimicé el análisis y visualización de datos (reservas, facturación y tickets en curso/disponibles) de una plataforma multi-modelo de negocio (de tiendas a hoteles) sobre CakePHP y Vue.js."
+        ]
       },
       refineriaDev: {
         job: "FullStack Web Developer",
-        description: "Desarrollo de plataformas web y CMS con Laravel (AdminLTE), OctoberCMS y WordPress. Maquetación de newsletters responsive y resolución autónoma de incidencias en backend."
+        description: "Desarrollo de plataformas web y CMS con Laravel (AdminLTE), OctoberCMS y WordPress. Maquetación de newsletters responsive y resolución autónoma de incidencias en backend.",
+        bullets: [
+          "Entregué +20 webapps/blogs, +30 landing pages y +20 maquetaciones de newsletter para clientes diversos, coordinando con marketing y diseño.",
+          "Destacado: mapa interactivo SVG con navegación anidada (país > provincia > sucursal) y animaciones de transición para la flota de reparto de Grupamar.",
+          "Clientes: Iberostar, Stil Hotels, Sentido Pula Suites Boutique Resort, Marina Port de Mallorca, Marina Palma Cuarentena, Varadero Ibiza."
+        ]
       },
       boomeralingDev: {
         job: "FullStack Web Developer (Prácticas)",

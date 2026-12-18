@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from '@/i18n'
+import { useContentMode } from '@/composables/useContentMode'
+import { useContactMailto } from '@/composables/useContactMailto'
 
 const { locale, toggleLocale, t } = useI18n()
+const { isSummary, setContentMode, toggleContentMode } = useContentMode()
+const mailtoUrl = useContactMailto()
 
 const hamburguerSizePx = ref(44)
 const socialLinkTranslateYPx = ref(100)
@@ -27,6 +31,10 @@ const props = defineProps({
 })
 
 const isMenuOpen = ref(false)
+const modeSwitchBtnRef = ref<HTMLElement | null>(null)
+let introCancelled = false
+
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 const handleMenuLinkClick = (link: MenuLinkItem, event: Event) => {
 	if (typeof link.scrollTo === 'object' && link.scrollTo?.id) {
@@ -56,8 +64,84 @@ const performScroll = (targetDomId: string, updateHash: boolean = true, hrefSlug
 }
 
 const toggleMenu = () => {
+	// A real click always wins over the scripted intro — cancel it so it doesn't yank the menu
+	// shut or keep the button flying around, out from under a visitor who just interacted with it.
+	introCancelled = true
 	isMenuOpen.value = !isMenuOpen.value
 }
+
+// Every page load: flies the mode-switch button out to the center of the screen, enlarged —
+// grabbing attention regardless of where the real button sits — then flies it back to its real
+// spot in the tray, and only once it has landed there does it shake then pulse, right on the
+// actual control that is about to act. Plain transform transitions (not a keyframe animation),
+// so each step is driven and can be aborted from JS. Applied unconditionally (not gated behind
+// prefers-reduced-motion): resetting a transform back to normal afterward is harmless either
+// way, and this keeps the behavior identical and simple regardless of OS/browser settings.
+const playModeIntroSpotlight = async () => {
+	const el = modeSwitchBtnRef.value
+	if (!el) return
+
+	const rect = el.getBoundingClientRect()
+	const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2))
+	const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2))
+	const center = (extra = '') => `translate(${dx}px, ${dy}px) ${extra}`.trim()
+
+	el.style.position = 'relative'
+	el.style.zIndex = '300'
+
+	// Each step is [transition, target transform, extra hold after it finishes] — the hold is
+	// what gives the eye time to register one phase (arrived at center, back at the button,
+	// shaken, pulsed) before the next begins, instead of chaining straight into the next move.
+	const steps: Array<[string, string, number]> = [
+		// 1. Fly out to screen-center, enlarged, and hold there a moment.
+		['transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1)', center('scale(2.4)'), 450],
+		// 2. Fly back to its real spot in the tray, back to its normal size, settle briefly.
+		['transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)', 'translate(0, 0) scale(1)', 250],
+		// 3. Shake, in place, now that it's back at its real position.
+		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-16deg)', 0],
+		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(16deg)', 0],
+		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-12deg)', 0],
+		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(0deg)', 180],
+		// 4. Pulse, in place, then hold before the mode switch "activates".
+		['transform 0.3s ease-in-out', 'translate(0, 0) scale(1.35)', 80],
+		['transform 0.3s ease-in-out', 'translate(0, 0) scale(1)', 450]
+	]
+
+	for (const [transition, transform, holdMs] of steps) {
+		if (introCancelled) break
+		el.style.transition = transition
+		el.style.transform = transform
+		const durationMs = Math.round(parseFloat(transition.split(' ')[1]) * 1000)
+		await wait(durationMs + holdMs)
+	}
+
+	el.style.transition = ''
+	el.style.transform = ''
+	el.style.zIndex = ''
+	el.style.position = ''
+}
+
+onMounted(async () => {
+	// Auto-"click" the hamburger on load — same isMenuOpen the real click uses, so the nav
+	// panel slides open, the hamburger animates to its X state and the icon tray reveals, all
+	// together exactly as a real click would.
+	isMenuOpen.value = true
+	setContentMode('completo')
+
+	// Give the visitor a real moment to register "this is Modo Completo, fully open" before
+	// anything moves — rushing straight into the spotlight read as frantic.
+	await wait(1300)
+	if (introCancelled) return
+	await playModeIntroSpotlight()
+	if (introCancelled) return
+	// The pulse finishing is what "activates" the switch to Modo Resumen.
+	setContentMode('resumen')
+	// Let Modo Resumen sit visibly for a moment before the nav/tray auto-collapses, instead of
+	// immediately yanking everything shut right as the content changes.
+	await wait(1200)
+	if (introCancelled) return
+	isMenuOpen.value = false
+})
 
 const externalScrollByHref = (hrefSlug: string) => {
 	const normalized = hrefSlug.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -98,7 +182,7 @@ defineExpose({
 			</a>
 		</header>
 		
-		<div class="header-controls">
+		<div class="header-controls" :class="{ 'is-pinned': isMenuOpen }">
 			<!-- Language Switcher -->
 			<button
 				type="button"
@@ -108,6 +192,18 @@ defineExpose({
 				@click="toggleLocale"
 			>
 				<span class="lang-text">{{ locale.toUpperCase() }}</span>
+			</button>
+
+			<!-- Content Mode Switcher: summary (default) vs full detail -->
+			<button
+				ref="modeSwitchBtnRef"
+				type="button"
+				class="mode-switch-btn"
+				:aria-label="t('nav.contentModeToggleAriaLabel')"
+				:title="isSummary ? t('nav.contentModeSummary') : t('nav.contentModeFull')"
+				@click="toggleContentMode"
+			>
+				<span aria-hidden="true">{{ isSummary ? '👀' : '📖' }}</span>
 			</button>
 
 			<!-- Hamburger Toggle Button -->
@@ -126,6 +222,14 @@ defineExpose({
 
 			<!-- Social Links Floating Tray -->
 			<div class="header-socials" :class="{ 'open': isMenuOpen }">
+				<a
+					:href="mailtoUrl"
+					class="social-link social-link--cta"
+					:aria-label="t('nav.emailCtaAriaLabel')"
+					:title="t('nav.emailCtaAriaLabel')"
+				>
+					<span class="social-icon social-icon--emoji" aria-hidden="true">✉️</span>
+				</a>
 				<a
 					href="https://linktr.ee/rommelgc"
 					class="social-link"
@@ -214,6 +318,37 @@ header.app-header {
 	gap: 0.75rem;
 }
 
+// The hamburger leads the stack (both mobile and desktop); the rest of the tray (lang, mode,
+// socials) stays collapsed by default and reveals on hover or while pinned (menu open, or the
+// few-seconds intro reveal on page load) — this is an extra action layered on the hamburger's
+// existing click-to-open-nav behavior, not a replacement for it.
+.btn-hamburguer {
+	order: -1;
+}
+
+.lang-switch-btn,
+.mode-switch-btn,
+.header-socials {
+	max-height: 0;
+	opacity: 0;
+	pointer-events: none;
+	overflow: hidden;
+	transform: scale(0.85);
+	transition: max-height 0.3s ease, opacity 0.2s ease, transform 0.3s ease;
+}
+
+.header-controls:hover,
+.header-controls.is-pinned {
+	.lang-switch-btn,
+	.mode-switch-btn,
+	.header-socials {
+		max-height: 300px;
+		opacity: 1;
+		pointer-events: auto;
+		transform: scale(1);
+	}
+}
+
 .lang-switch-btn {
 	width: 44px;
 	height: 44px;
@@ -236,6 +371,39 @@ header.app-header {
 		border-color: var(--link-background-color-opacity);
 		box-shadow: inset 0px 0px 1px 4px var(--text-color-opacity);
 		color: var(--link-color);
+	}
+}
+
+.mode-switch-btn {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 2px solid var(--text-color);
+	box-shadow: inset 0px 0px 1px 4px var(--background-color);
+	background: var(--text-color-opacity);
+	color: var(--text-color);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 1.1rem;
+	cursor: pointer;
+	backdrop-filter: blur(8px);
+	transition: all 0.3s ease;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--link-background-color-opacity);
+		box-shadow: inset 0px 0px 1px 4px var(--text-color-opacity);
+		color: var(--link-color);
+	}
+}
+
+.social-link--cta {
+	border-color: var(--link-color) !important;
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--link-background-color-opacity) !important;
 	}
 }
 
@@ -333,6 +501,18 @@ header.app-header {
 		width: 20px;
 		height: 20px;
 		object-fit: contain;
+	}
+
+	// Emoji glyphs (unlike the img/svg icons) carry their own uneven internal
+	// padding, so flex centering alone leaves them visually off-center.
+	.social-icon--emoji {
+		width: auto;
+		height: auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 1.05rem;
+		line-height: 1;
 	}
 }
 </style>

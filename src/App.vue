@@ -3,14 +3,21 @@ import 'simplebar-vue/dist/simplebar.min.css'
 import { onMounted, ref } from 'vue'
 import WipPage from '@/components/Landing/WipPage.vue'
 import NavMenu, { type MenuLinkItem } from '@/components/Landing/NavMenu.vue'
+import SectionHero from '@/components/Landing/SectionHero.vue'
 import SectionAboutMe from '@/components/Landing/SectionAboutMe.vue'
 import SectionResume from '@/components/Landing/SectionResume.vue'
+import SectionOnePagerIntro from '@/components/Landing/SectionOnePagerIntro.vue'
+import SectionOnePagerExperience from '@/components/Landing/SectionOnePagerExperience.vue'
+import SectionOnePagerAcademic from '@/components/Landing/SectionOnePagerAcademic.vue'
+import SectionOnePagerDomains from '@/components/Landing/SectionOnePagerDomains.vue'
 import SectionMyKnowledge from '@/components/Landing/SectionMyKnowledge.vue'
 import SectionPortfolio from '@/components/Landing/SectionPortfolio.vue'
 import SectionContact from '@/components/Landing/SectionContact.vue'
 import { useI18n } from '@/i18n'
+import { useContentMode } from '@/composables/useContentMode'
 
 const { t } = useI18n()
+const { isSummary } = useContentMode()
 
 const headerMenuRef = ref<InstanceType<typeof NavMenu> | null>(null)
 
@@ -81,24 +88,40 @@ const handleInitialScrollHash = () => {
 	<!-- Floating Navigation Menu & Controls -->
 	<NavMenu ref="headerMenuRef" :menu-links="menuLinks" />
 
-	<!-- Hero WIP Section: Placed prominently at the top -->
-	<WipPage id="elWip" class="content-full" />
-
 	<!-- Main Semantic Content Container -->
 	<main id="main-content" class="site-main">
-		<!-- Split Section: About Me (Left/Sticky on Desktop) + Resume (Right) -->
-		<div class="split-layout">
+		<!-- Hero: name, role, quote, highlighted experience summary & company badges (Modo Completo) -->
+		<div class="block-layout" v-show="!isSummary">
+			<SectionHero :id="!isSummary ? 'elAboutMe' : undefined" />
+		</div>
+		<!-- Condensed one-pager intro (Modo Resumen) -->
+		<div class="block-layout" v-show="isSummary">
+			<SectionOnePagerIntro :id="isSummary ? 'elAboutMe' : undefined" />
+		</div>
+
+		<!-- Split Section: Education/Accordions (Left/Sticky on Desktop) + Resume (Right) (Modo Completo) -->
+		<div class="split-layout" v-show="!isSummary">
 			<div class="split-sidebar">
-				<SectionAboutMe id="elAboutMe" />
+				<SectionAboutMe id="elEducation" />
 			</div>
 			<div class="split-content">
-				<SectionResume id="elResume" />
+				<SectionResume :id="!isSummary ? 'elResume' : undefined" />
+			</div>
+		</div>
+		<!-- Condensed one-pager: Experience (left) + Education & Domains (right) (Modo Resumen) -->
+		<div class="block-layout onepager-grid" v-show="isSummary" :id="isSummary ? 'elResume' : undefined">
+			<div class="onepager-grid-col">
+				<SectionOnePagerExperience />
+			</div>
+			<div class="onepager-grid-col">
+				<SectionOnePagerAcademic />
+				<SectionOnePagerDomains :id="isSummary ? 'elKnowledge' : undefined" />
 			</div>
 		</div>
 
-		<!-- Knowledge Section -->
-		<div class="block-layout">
-			<SectionMyKnowledge id="elKnowledge" />
+		<!-- Knowledge Section (searchable, Modo Completo only) -->
+		<div class="block-layout" v-show="!isSummary">
+			<SectionMyKnowledge :id="!isSummary ? 'elKnowledge' : undefined" />
 		</div>
 
 		<!-- Portfolio & Contact Section -->
@@ -107,6 +130,9 @@ const handleInitialScrollHash = () => {
 			<SectionContact id="elContact" />
 		</div>
 	</main>
+
+	<!-- WIP Section: creative signature piece, kept for curious visitors at the end -->
+	<WipPage id="elWip" class="content-full" />
 
 	<!-- Footer -->
 	<footer>
@@ -125,12 +151,40 @@ const handleInitialScrollHash = () => {
 </template>
 
 <style lang="scss">
+.onepager-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+	width: 100%;
+
+	@media only screen and (min-width: 820px) {
+		flex-direction: row;
+		align-items: flex-start;
+
+		.onepager-grid-col {
+			flex: 1 1 0%;
+			min-width: 0;
+		}
+	}
+}
+
+.onepager-grid-col {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
 .title-tag {
+	// The right-pointing arrow tail needs this much space reserved past the box's own
+	// edge; a narrow two-column layout can shrink it (see SectionHero/SectionOnePagerIntro)
+	// so the banner text gets more room instead of permanently losing a fixed 60px.
+	--title-tag-arrow: 60px;
+
 	background: var(--text-color);
 	color: var(--background-color);
 	padding-left: 30px;
 	margin: 0px;
-	margin-right: 60px;
+	margin-right: var(--title-tag-arrow);
 	position: relative;
 	padding: 1rem 0.5rem 1rem 2rem;
 
@@ -151,7 +205,7 @@ const handleInitialScrollHash = () => {
 	}
 
 	&::after {
-		width: 60px;
+		width: var(--title-tag-arrow);
 		height: 100%;
 		top: 0%;
 		left: 100%;
