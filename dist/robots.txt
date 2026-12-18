@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rmlgc.github.io/VueLanding/sitemap.xml
