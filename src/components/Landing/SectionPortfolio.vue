@@ -1,31 +1,8 @@
 <script setup lang="ts">
-import { useI18n } from '@/i18n'
+	import { useI18n } from '@/i18n'
+	import { PORTFOLIO_PROJECTS as projects } from '@/composables/usePortfolioProjects'
 
-const { t } = useI18n()
-
-const projects = [
-	{
-		id: 'amigaria',
-		titleKey: 'portfolio.amigariaTitle',
-		descKey: 'portfolio.amigariaDesc',
-		quote: 'La tecnología une cuando se diseña para todos.',
-		techStack: ['Vue.js', 'WCAG AA', 'Agile / Scrum', 'GitFlow', 'CSS3'],
-		links: [
-			{ labelKey: 'portfolio.viewLanding', url: 'https://amigaria-dev.vercel.app/' },
-			{ labelKey: 'portfolio.viewApp', url: 'https://amigaria-app.vercel.app/login' }
-		]
-	},
-	{
-		id: 'dummy-portfolio',
-		titleKey: 'portfolio.dummyPortfolioTitle',
-		descKey: 'portfolio.dummyPortfolioDesc',
-		quote: 'Menos es más... pero bien conectado.',
-		techStack: ['Vue 3', 'Quasar Components', 'REST API', 'Responsive UI'],
-		links: [
-			{ labelKey: 'portfolio.viewDemo', url: 'https://rmlgc.github.io/dummyportfolio-vue/' }
-		]
-	}
-]
+	const { t } = useI18n()
 </script>
 
 <template>

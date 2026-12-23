@@ -14,9 +14,23 @@ export default {
     emailCtaAriaLabel: "Enviar un correo a Rommel",
     contentModeToggleAriaLabel: "Cambiar entre vista resumen y vista completa",
     contentModeSummary: "Vista resumen",
-    contentModeFull: "Vista completa"
+    contentModeFull: "Vista completa",
+    accessibilityToggle: "Abrir panel de accesibilidad"
   },
   skipLink: "Saltar al contenido principal",
+  a11y: {
+    panelTitle: "Accesibilidad",
+    closePanel: "Cerrar panel de accesibilidad",
+    fontSizeLabel: "Tamaño de letra",
+    fontSizeDecrease: "Reducir tamaño de letra",
+    fontSizeIncrease: "Aumentar tamaño de letra",
+    fontSizeReset: "Restablecer tamaño de letra",
+    fontSizeCurrent: "{percent}%",
+    reducedMotionLabel: "Reducir movimiento",
+    reducedMotionDesc: "Detiene animaciones y transiciones no esenciales, incluida la demo de bienvenida.",
+    highContrastLabel: "Alto contraste",
+    highContrastDesc: "Tema alternativo con el mayor contraste posible, sólo disponible aquí."
+  },
   wip: {
     title: "En Progreso",
     hint: "Haz clic para interactuar",

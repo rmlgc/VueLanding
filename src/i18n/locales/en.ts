@@ -14,9 +14,23 @@ export default {
     emailCtaAriaLabel: "Send Rommel an email",
     contentModeToggleAriaLabel: "Switch between summary and full view",
     contentModeSummary: "Summary view",
-    contentModeFull: "Full view"
+    contentModeFull: "Full view",
+    accessibilityToggle: "Open accessibility panel"
   },
   skipLink: "Skip to main content",
+  a11y: {
+    panelTitle: "Accessibility",
+    closePanel: "Close accessibility panel",
+    fontSizeLabel: "Text size",
+    fontSizeDecrease: "Decrease text size",
+    fontSizeIncrease: "Increase text size",
+    fontSizeReset: "Reset text size",
+    fontSizeCurrent: "{percent}%",
+    reducedMotionLabel: "Reduce motion",
+    reducedMotionDesc: "Stops non-essential animations and transitions, including the welcome demo.",
+    highContrastLabel: "High contrast",
+    highContrastDesc: "Alternative theme with the highest possible contrast, only available here."
+  },
   wip: {
     title: "Work In Progress",
     hint: "Click to interact",

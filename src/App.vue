@@ -1,156 +1,174 @@
 <script setup lang="ts">
-import 'simplebar-vue/dist/simplebar.min.css'
-import { onMounted, ref } from 'vue'
-import WipPage from '@/components/Landing/WipPage.vue'
-import NavMenu, { type MenuLinkItem } from '@/components/Landing/NavMenu.vue'
-import SectionHero from '@/components/Landing/SectionHero.vue'
-import SectionAboutMe from '@/components/Landing/SectionAboutMe.vue'
-import SectionResume from '@/components/Landing/SectionResume.vue'
-import SectionOnePagerIntro from '@/components/Landing/SectionOnePagerIntro.vue'
-import SectionOnePagerExperience from '@/components/Landing/SectionOnePagerExperience.vue'
-import SectionOnePagerAcademic from '@/components/Landing/SectionOnePagerAcademic.vue'
-import SectionOnePagerDomains from '@/components/Landing/SectionOnePagerDomains.vue'
-import SectionMyKnowledge from '@/components/Landing/SectionMyKnowledge.vue'
-import SectionPortfolio from '@/components/Landing/SectionPortfolio.vue'
-import SectionContact from '@/components/Landing/SectionContact.vue'
-import { useI18n } from '@/i18n'
-import { useContentMode } from '@/composables/useContentMode'
+	import 'simplebar-vue/dist/simplebar.min.css'
+	import { onMounted, ref } from 'vue'
+	import WipPage from '@/components/Landing/WipPage.vue'
+	import NavMenu, { type MenuLinkItem } from '@/components/Landing/NavMenu.vue'
+	import SectionHero from '@/components/Landing/SectionHero.vue'
+	import SectionAboutMe from '@/components/Landing/SectionAboutMe.vue'
+	import SectionResume from '@/components/Landing/SectionResume.vue'
+	import SectionOnePagerIntro from '@/components/Landing/SectionOnePagerIntro.vue'
+	import SectionOnePagerExperience from '@/components/Landing/SectionOnePagerExperience.vue'
+	import SectionOnePagerAcademic from '@/components/Landing/SectionOnePagerAcademic.vue'
+	import SectionOnePagerDomains from '@/components/Landing/SectionOnePagerDomains.vue'
+	import SectionMyKnowledge from '@/components/Landing/SectionMyKnowledge.vue'
+	import SectionPortfolio from '@/components/Landing/SectionPortfolio.vue'
+	import SectionContact from '@/components/Landing/SectionContact.vue'
+	import PrintResume from '@/components/Landing/PrintResume.vue'
+	import { useI18n } from '@/i18n'
+	import { useContentMode } from '@/composables/useContentMode'
 
-const { t } = useI18n()
-const { isSummary } = useContentMode()
+	const { t } = useI18n()
+	const { isSummary } = useContentMode()
 
-const headerMenuRef = ref<InstanceType<typeof NavMenu> | null>(null)
+	const headerMenuRef = ref<InstanceType<typeof NavMenu> | null>(null)
 
-const menuLinks: MenuLinkItem[] = [
-	{
-		title: 'About Me',
-		key: 'nav.aboutMe',
-		href: 'about-me',
-		scrollTo: {
-			id: 'elAboutMe',
+	const menuLinks: MenuLinkItem[] = [
+		{
+			title: 'About Me',
+			key: 'nav.aboutMe',
+			href: 'about-me',
+			scrollTo: {
+				id: 'elAboutMe',
+			},
 		},
-	},
-	{
-		title: 'Resume',
-		key: 'nav.resume',
-		href: 'resume',
-		scrollTo: {
-			id: 'elResume',
+		{
+			title: 'Resume',
+			key: 'nav.resume',
+			href: 'resume',
+			scrollTo: {
+				id: 'elResume',
+			},
 		},
-	},
-	{
-		title: 'Knowledge',
-		key: 'nav.knowledge',
-		href: 'knowledge',
-		scrollTo: {
-			id: 'elKnowledge',
+		{
+			title: 'Knowledge',
+			key: 'nav.knowledge',
+			href: 'knowledge',
+			scrollTo: {
+				id: 'elKnowledge',
+			},
 		},
-	},
-	{
-		title: 'Portfolio',
-		key: 'nav.portfolio',
-		href: 'portfolio',
-		scrollTo: {
-			id: 'elPortfolio',
+		{
+			title: 'Portfolio',
+			key: 'nav.portfolio',
+			href: 'portfolio',
+			scrollTo: {
+				id: 'elPortfolio',
+			},
 		},
-	},
-	{
-		title: 'Contact',
-		key: 'nav.contact',
-		href: 'contact',
-		scrollTo: {
-			id: 'elContact',
+		{
+			title: 'Contact',
+			key: 'nav.contact',
+			href: 'contact',
+			scrollTo: {
+				id: 'elContact',
+			},
 		},
-	},
-]
+	]
 
-onMounted(() => {
-	handleInitialScrollHash()
-})
+	onMounted(() => {
+		handleInitialScrollHash()
+	})
 
-const handleInitialScrollHash = () => {
-	const currentHash = window.location.hash
-	if (currentHash) {
-		const targetSlug = currentHash.substring(1)
-		setTimeout(() => {
-			headerMenuRef.value?.externalScrollByHref(targetSlug)
-		}, 300)
+	const handleInitialScrollHash = () => {
+		const currentHash = window.location.hash
+		if (currentHash) {
+			const targetSlug = currentHash.substring(1)
+			setTimeout(() => {
+				headerMenuRef.value?.externalScrollByHref(targetSlug)
+			}, 300)
+		}
 	}
-}
 </script>
 
 <template>
-	<!-- Skip Link for Screen Readers & Keyboard Navigation -->
-	<a href="#main-content" class="skip-link sr-only">
-		{{ t('skipLink') }}
-	</a>
+	<!--
+		The entire screen experience lives in here so printing can swap it out wholesale for
+		PrintResume below, instead of hiding each piece (nav, cards, banners, accordions...)
+		one by one in a print stylesheet. See .app-screen-content / .print-cv-root in this
+		file's <style>.
+	-->
+	<div class="app-screen-content">
+		<!-- Skip Link for Screen Readers & Keyboard Navigation -->
+		<a href="#main-content" class="skip-link sr-only">
+			{{ t('skipLink') }}
+		</a>
 
-	<!-- Floating Navigation Menu & Controls -->
-	<NavMenu ref="headerMenuRef" :menu-links="menuLinks" />
+		<!-- Floating Navigation Menu & Controls -->
+		<NavMenu ref="headerMenuRef" :menu-links="menuLinks" />
 
-	<!-- Main Semantic Content Container -->
-	<main id="main-content" class="site-main">
-		<!-- Hero: name, role, quote, highlighted experience summary & company badges (Modo Completo) -->
-		<div class="block-layout" v-show="!isSummary">
-			<SectionHero :id="!isSummary ? 'elAboutMe' : undefined" />
-		</div>
-		<!-- Condensed one-pager intro (Modo Resumen) -->
-		<div class="block-layout" v-show="isSummary">
-			<SectionOnePagerIntro :id="isSummary ? 'elAboutMe' : undefined" />
-		</div>
-
-		<!-- Split Section: Education/Accordions (Left/Sticky on Desktop) + Resume (Right) (Modo Completo) -->
-		<div class="split-layout" v-show="!isSummary">
-			<div class="split-sidebar">
-				<SectionAboutMe id="elEducation" />
+		<!-- Main Semantic Content Container -->
+		<main id="main-content" class="site-main">
+			<!-- Hero: name, role, quote, highlighted experience summary & company badges (Modo Completo) -->
+			<div class="block-layout" v-show="!isSummary">
+				<SectionHero :id="!isSummary ? 'elAboutMe' : undefined" />
 			</div>
-			<div class="split-content">
-				<SectionResume :id="!isSummary ? 'elResume' : undefined" />
+			<!-- Condensed one-pager intro (Modo Resumen) -->
+			<div class="block-layout" v-show="isSummary">
+				<SectionOnePagerIntro :id="isSummary ? 'elAboutMe' : undefined" />
 			</div>
-		</div>
-		<!-- Condensed one-pager: Experience (left) + Education & Domains (right) (Modo Resumen) -->
-		<div class="block-layout onepager-grid" v-show="isSummary" :id="isSummary ? 'elResume' : undefined">
-			<div class="onepager-grid-col">
-				<SectionOnePagerExperience />
+
+			<!-- Split Section: Education/Accordions (Left/Sticky on Desktop) + Resume (Right) (Modo Completo) -->
+			<div class="split-layout" v-show="!isSummary">
+				<div class="split-sidebar">
+					<SectionAboutMe id="elEducation" />
+				</div>
+				<div class="split-content">
+					<SectionResume :id="!isSummary ? 'elResume' : undefined" />
+				</div>
 			</div>
-			<div class="onepager-grid-col">
-				<SectionOnePagerAcademic />
-				<SectionOnePagerDomains :id="isSummary ? 'elKnowledge' : undefined" />
+			<!-- Condensed one-pager: Experience (left) + Education & Domains (right) (Modo Resumen) -->
+			<div class="block-layout onepager-grid" v-show="isSummary" :id="isSummary ? 'elResume' : undefined">
+				<div class="onepager-grid-col">
+					<SectionOnePagerExperience />
+				</div>
+				<div class="onepager-grid-col">
+					<SectionOnePagerAcademic />
+					<SectionOnePagerDomains :id="isSummary ? 'elKnowledge' : undefined" />
+				</div>
 			</div>
-		</div>
 
-		<!-- Knowledge Section (searchable, Modo Completo only) -->
-		<div class="block-layout" v-show="!isSummary">
-			<SectionMyKnowledge :id="!isSummary ? 'elKnowledge' : undefined" />
-		</div>
+			<!-- Knowledge Section (searchable, Modo Completo only) -->
+			<div class="block-layout" v-show="!isSummary">
+				<SectionMyKnowledge :id="!isSummary ? 'elKnowledge' : undefined" />
+			</div>
 
-		<!-- Portfolio & Contact Section -->
-		<div class="block-layout">
-			<SectionPortfolio id="elPortfolio" />
-			<SectionContact id="elContact" />
-		</div>
-	</main>
+			<!-- Portfolio & Contact Section -->
+			<div class="block-layout">
+				<SectionPortfolio id="elPortfolio" />
+				<SectionContact id="elContact" />
+			</div>
+		</main>
 
-	<!-- WIP Section: creative signature piece, kept for curious visitors at the end -->
-	<WipPage id="elWip" class="content-full" />
+		<!-- WIP Section: creative signature piece, kept for curious visitors at the end -->
+		<WipPage id="elWip" class="content-full" />
 
-	<!-- Footer -->
-	<footer>
-		<p>
-			&copy; {{ new Date().getFullYear() }}
-			<a
-				href="https://linktr.ee/rommelgc"
-				target="_blank"
-				rel="noopener noreferrer"
-				:aria-label="t('nav.linktreeProfile')"
-			>
-				{{ t('footer.rights') }}
-			</a>
-		</p>
-	</footer>
+		<!-- Footer -->
+		<footer>
+			<p>
+				&copy; {{ new Date().getFullYear() }}
+				<a
+					href="https://linktr.ee/rommelgc"
+					target="_blank"
+					rel="noopener noreferrer"
+					:aria-label="t('nav.linktreeProfile')"
+				>
+					{{ t('footer.rights') }}
+				</a>
+			</p>
+		</footer>
+	</div>
+
+	<!-- Shown only by @media print, replacing everything above for that moment — see PrintResume.vue -->
+	<PrintResume />
 </template>
 
 <style lang="scss">
+@media print {
+	.app-screen-content {
+		display: none !important;
+	}
+}
+
 .onepager-grid {
 	display: flex;
 	flex-direction: column;

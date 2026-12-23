@@ -1,172 +1,185 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { useI18n } from '@/i18n'
-import { useContentMode } from '@/composables/useContentMode'
-import { useContactMailto } from '@/composables/useContactMailto'
+	import { ref, computed, onMounted } from 'vue'
+	import { useI18n } from '@/i18n'
+	import { useContentMode } from '@/composables/useContentMode'
+	import { useContactMailto } from '@/composables/useContactMailto'
+	import { shouldReduceMotion } from '@/composables/useAccessibility'
+	import AccessibilityPanel from './AccessibilityPanel.vue'
 
-const { locale, toggleLocale, t } = useI18n()
-const { isSummary, setContentMode, toggleContentMode } = useContentMode()
-const mailtoUrl = useContactMailto()
+	const { locale, toggleLocale, t } = useI18n()
+	const { isSummary, setContentMode, toggleContentMode } = useContentMode()
+	const mailtoUrl = useContactMailto()
 
-const hamburguerSizePx = ref(44)
-const socialLinkTranslateYPx = ref(100)
+	const isAccessibilityPanelOpen = ref(false)
+	const accessibilityBtnRef = ref<HTMLElement | null>(null)
 
-const hamburguerSize = computed(() => `${hamburguerSizePx.value}px`)
-const socialLinkTranslateY = computed(() => `${socialLinkTranslateYPx.value}px`)
+	const hamburguerSizePx = ref(44)
+	const socialLinkTranslateYPx = ref(100)
 
-export interface MenuLinkItem {
-	title: string
-	key?: string
-	href: string
-	scrollTo?: {
-		id: string
-	} | boolean
-}
+	const hamburguerSize = computed(() => `${hamburguerSizePx.value}px`)
+	const socialLinkTranslateY = computed(() => `${socialLinkTranslateYPx.value}px`)
 
-const props = defineProps({
-	menuLinks: {
-		type: Array as () => MenuLinkItem[],
-		default: () => []
+	export interface MenuLinkItem {
+		title: string
+		key?: string
+		href: string
+		scrollTo?: {
+			id: string
+		} | boolean
 	}
-})
 
-const isMenuOpen = ref(false)
-const modeSwitchBtnRef = ref<HTMLElement | null>(null)
-let introCancelled = false
-
-const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
-
-const handleMenuLinkClick = (link: MenuLinkItem, event: Event) => {
-	if (typeof link.scrollTo === 'object' && link.scrollTo?.id) {
-		event.preventDefault()
-		performScroll(link.scrollTo.id, true, link.href)
-	}
-	toggleMenu()
-}
-
-const performScroll = (targetDomId: string, updateHash: boolean = true, hrefSlug: string = '') => {
-	const elementToScroll = document.getElementById(targetDomId)
-	if (elementToScroll) {
-		const elementRect = elementToScroll.getBoundingClientRect()
-		const elementPosition = elementRect.top + window.pageYOffset
-		const offsetPosition = Math.max(0, elementPosition - 70)
-		window.scrollTo({
-			top: offsetPosition,
-			behavior: 'smooth'
-		})
-
-		if (updateHash && hrefSlug) {
-			history.pushState(null, '', `#${hrefSlug}`)
+	const props = defineProps({
+		menuLinks: {
+			type: Array as () => MenuLinkItem[],
+			default: () => []
 		}
-	} else {
-		console.warn(`Element with ID '${targetDomId}' not found for scrolling.`)
-	}
-}
-
-const toggleMenu = () => {
-	// A real click always wins over the scripted intro — cancel it so it doesn't yank the menu
-	// shut or keep the button flying around, out from under a visitor who just interacted with it.
-	introCancelled = true
-	isMenuOpen.value = !isMenuOpen.value
-}
-
-// Every page load: flies the mode-switch button out to the center of the screen, enlarged —
-// grabbing attention regardless of where the real button sits — then flies it back to its real
-// spot in the tray, and only once it has landed there does it shake then pulse, right on the
-// actual control that is about to act. Plain transform transitions (not a keyframe animation),
-// so each step is driven and can be aborted from JS. Applied unconditionally (not gated behind
-// prefers-reduced-motion): resetting a transform back to normal afterward is harmless either
-// way, and this keeps the behavior identical and simple regardless of OS/browser settings.
-const playModeIntroSpotlight = async () => {
-	const el = modeSwitchBtnRef.value
-	if (!el) return
-
-	const rect = el.getBoundingClientRect()
-	const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2))
-	const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2))
-	const center = (extra = '') => `translate(${dx}px, ${dy}px) ${extra}`.trim()
-
-	el.style.position = 'relative'
-	el.style.zIndex = '300'
-
-	// Each step is [transition, target transform, extra hold after it finishes] — the hold is
-	// what gives the eye time to register one phase (arrived at center, back at the button,
-	// shaken, pulsed) before the next begins, instead of chaining straight into the next move.
-	const steps: Array<[string, string, number]> = [
-		// 1. Fly out to screen-center, enlarged, and hold there a moment.
-		['transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1)', center('scale(2.4)'), 450],
-		// 2. Fly back to its real spot in the tray, back to its normal size, settle briefly.
-		['transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)', 'translate(0, 0) scale(1)', 250],
-		// 3. Shake, in place, now that it's back at its real position.
-		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-16deg)', 0],
-		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(16deg)', 0],
-		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-12deg)', 0],
-		['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(0deg)', 180],
-		// 4. Pulse, in place, then hold before the mode switch "activates".
-		['transform 0.3s ease-in-out', 'translate(0, 0) scale(1.35)', 80],
-		['transform 0.3s ease-in-out', 'translate(0, 0) scale(1)', 450]
-	]
-
-	for (const [transition, transform, holdMs] of steps) {
-		if (introCancelled) break
-		el.style.transition = transition
-		el.style.transform = transform
-		const durationMs = Math.round(parseFloat(transition.split(' ')[1]) * 1000)
-		await wait(durationMs + holdMs)
-	}
-
-	el.style.transition = ''
-	el.style.transform = ''
-	el.style.zIndex = ''
-	el.style.position = ''
-}
-
-onMounted(async () => {
-	// Auto-"click" the hamburger on load — same isMenuOpen the real click uses, so the nav
-	// panel slides open, the hamburger animates to its X state and the icon tray reveals, all
-	// together exactly as a real click would.
-	isMenuOpen.value = true
-	setContentMode('completo')
-
-	// Give the visitor a real moment to register "this is Modo Completo, fully open" before
-	// anything moves — rushing straight into the spotlight read as frantic.
-	await wait(1300)
-	if (introCancelled) return
-	await playModeIntroSpotlight()
-	if (introCancelled) return
-	// The pulse finishing is what "activates" the switch to Modo Resumen.
-	setContentMode('resumen')
-	// Let Modo Resumen sit visibly for a moment before the nav/tray auto-collapses, instead of
-	// immediately yanking everything shut right as the content changes.
-	await wait(1200)
-	if (introCancelled) return
-	isMenuOpen.value = false
-})
-
-const externalScrollByHref = (hrefSlug: string) => {
-	const normalized = hrefSlug.toLowerCase().replace(/[^a-z0-9]/g, '')
-	const foundLink = props.menuLinks.find(link => {
-		const linkSlug = link.href.toLowerCase().replace(/[^a-z0-9]/g, '')
-		const linkTargetId = typeof link.scrollTo === 'object' ? link.scrollTo?.id.toLowerCase() : ''
-		return linkSlug === normalized || linkTargetId === normalized || linkTargetId === `el${normalized}`
 	})
 
-	if (foundLink && typeof foundLink.scrollTo === 'object' && foundLink.scrollTo?.id) {
-		performScroll(foundLink.scrollTo.id, false)
-	} else {
-		const directElement =
-			document.getElementById(hrefSlug) ||
-			document.getElementById(`el${hrefSlug.charAt(0).toUpperCase() + hrefSlug.slice(1)}`) ||
-			document.getElementById(`el${normalized.charAt(0).toUpperCase() + normalized.slice(1)}`)
-		if (directElement) {
-			performScroll(directElement.id, false)
+	const isMenuOpen = ref(false)
+	const modeSwitchBtnRef = ref<HTMLElement | null>(null)
+	let introCancelled = false
+
+	const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+
+	const handleMenuLinkClick = (link: MenuLinkItem, event: Event) => {
+		if (typeof link.scrollTo === 'object' && link.scrollTo?.id) {
+			event.preventDefault()
+			performScroll(link.scrollTo.id, true, link.href)
+		}
+		toggleMenu()
+	}
+
+	const performScroll = (targetDomId: string, updateHash: boolean = true, hrefSlug: string = '') => {
+		const elementToScroll = document.getElementById(targetDomId)
+		if (elementToScroll) {
+			const elementRect = elementToScroll.getBoundingClientRect()
+			const elementPosition = elementRect.top + window.pageYOffset
+			const offsetPosition = Math.max(0, elementPosition - 70)
+			window.scrollTo({
+				top: offsetPosition,
+				behavior: 'smooth'
+			})
+
+			if (updateHash && hrefSlug) {
+				history.pushState(null, '', `#${hrefSlug}`)
+			}
+		} else {
+			console.warn(`Element with ID '${targetDomId}' not found for scrolling.`)
 		}
 	}
-}
 
-defineExpose({
-	externalScrollByHref
-})
+	const toggleMenu = () => {
+		// A real click always wins over the scripted intro — cancel it so it doesn't yank the menu
+		// shut or keep the button flying around, out from under a visitor who just interacted with it.
+		introCancelled = true
+		isMenuOpen.value = !isMenuOpen.value
+	}
+
+	// Every page load: flies the mode-switch button out to the center of the screen, enlarged —
+	// grabbing attention regardless of where the real button sits — then flies it back to its real
+	// spot in the tray, and only once it has landed there does it shake then pulse, right on the
+	// actual control that is about to act. Plain transform transitions (not a keyframe animation),
+	// so each step is driven and can be aborted from JS. Applied unconditionally (not gated behind
+	// prefers-reduced-motion): resetting a transform back to normal afterward is harmless either
+	// way, and this keeps the behavior identical and simple regardless of OS/browser settings.
+	const playModeIntroSpotlight = async () => {
+		const el = modeSwitchBtnRef.value
+		if (!el) return
+
+		const rect = el.getBoundingClientRect()
+		const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2))
+		const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2))
+		const center = (extra = '') => `translate(${dx}px, ${dy}px) ${extra}`.trim()
+
+		el.style.position = 'relative'
+		el.style.zIndex = '300'
+
+		// Each step is [transition, target transform, extra hold after it finishes] — the hold is
+		// what gives the eye time to register one phase (arrived at center, back at the button,
+		// shaken, pulsed) before the next begins, instead of chaining straight into the next move.
+		const steps: Array<[string, string, number]> = [
+			// 1. Fly out to screen-center, enlarged, and hold there a moment.
+			['transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1)', center('scale(2.4)'), 450],
+			// 2. Fly back to its real spot in the tray, back to its normal size, settle briefly.
+			['transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)', 'translate(0, 0) scale(1)', 250],
+			// 3. Shake, in place, now that it's back at its real position.
+			['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-16deg)', 0],
+			['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(16deg)', 0],
+			['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(-12deg)', 0],
+			['transform 0.18s ease-in-out', 'translate(0, 0) scale(1) rotate(0deg)', 180],
+			// 4. Pulse, in place, then hold before the mode switch "activates".
+			['transform 0.3s ease-in-out', 'translate(0, 0) scale(1.35)', 80],
+			['transform 0.3s ease-in-out', 'translate(0, 0) scale(1)', 450]
+		]
+
+		for (const [transition, transform, holdMs] of steps) {
+			if (introCancelled) break
+			el.style.transition = transition
+			el.style.transform = transform
+			const durationMs = Math.round(parseFloat(transition.split(' ')[1]) * 1000)
+			await wait(durationMs + holdMs)
+		}
+
+		el.style.transition = ''
+		el.style.transform = ''
+		el.style.zIndex = ''
+		el.style.position = ''
+	}
+
+	onMounted(async () => {
+		// A visitor who asked for reduced motion (OS setting or the a11y panel's own toggle) does
+		// not get the auto-playing intro at all — not even a shortened version of it — they just
+		// land straight on Modo Resumen with the nav closed.
+		if (shouldReduceMotion()) {
+			setContentMode('resumen')
+			return
+		}
+
+		// Auto-"click" the hamburger on load — same isMenuOpen the real click uses, so the nav
+		// panel slides open, the hamburger animates to its X state and the icon tray reveals, all
+		// together exactly as a real click would.
+		isMenuOpen.value = true
+		setContentMode('completo')
+
+		// Give the visitor a real moment to register "this is Modo Completo, fully open" before
+		// anything moves — rushing straight into the spotlight read as frantic.
+		await wait(1300)
+		if (introCancelled) return
+		await playModeIntroSpotlight()
+		if (introCancelled) return
+		// The pulse finishing is what "activates" the switch to Modo Resumen.
+		setContentMode('resumen')
+		// Let Modo Resumen sit visibly for a moment before the nav/tray auto-collapses, instead of
+		// immediately yanking everything shut right as the content changes.
+		await wait(1200)
+		if (introCancelled) return
+		isMenuOpen.value = false
+	})
+
+	const externalScrollByHref = (hrefSlug: string) => {
+		const normalized = hrefSlug.toLowerCase().replace(/[^a-z0-9]/g, '')
+		const foundLink = props.menuLinks.find(link => {
+			const linkSlug = link.href.toLowerCase().replace(/[^a-z0-9]/g, '')
+			const linkTargetId = typeof link.scrollTo === 'object' ? link.scrollTo?.id.toLowerCase() : ''
+			return linkSlug === normalized || linkTargetId === normalized || linkTargetId === `el${normalized}`
+		})
+
+		if (foundLink && typeof foundLink.scrollTo === 'object' && foundLink.scrollTo?.id) {
+			performScroll(foundLink.scrollTo.id, false)
+		} else {
+			const directElement =
+				document.getElementById(hrefSlug) ||
+				document.getElementById(`el${hrefSlug.charAt(0).toUpperCase() + hrefSlug.slice(1)}`) ||
+				document.getElementById(`el${normalized.charAt(0).toUpperCase() + normalized.slice(1)}`)
+			if (directElement) {
+				performScroll(directElement.id, false)
+			}
+		}
+	}
+
+	defineExpose({
+		externalScrollByHref
+	})
 </script>
 
 <template>
@@ -220,6 +233,20 @@ defineExpose({
 				<span class="sr-only">{{ isMenuOpen ? t('nav.closeMenu') : t('nav.openMenu') }}</span>
 			</button>
 
+			<!-- Accessibility Panel Toggle -->
+			<button
+				ref="accessibilityBtnRef"
+				type="button"
+				class="a11y-toggle-btn"
+				:aria-label="t('nav.accessibilityToggle')"
+				:title="t('nav.accessibilityToggle')"
+				aria-haspopup="dialog"
+				:aria-expanded="isAccessibilityPanelOpen"
+				@click="isAccessibilityPanelOpen = true"
+			>
+				<span aria-hidden="true">♿</span>
+			</button>
+
 			<!-- Social Links Floating Tray -->
 			<div class="header-socials" :class="{ 'open': isMenuOpen }">
 				<a
@@ -262,6 +289,11 @@ defineExpose({
 			</div>
 		</div>
 	</nav>
+
+	<AccessibilityPanel
+		v-model:open="isAccessibilityPanelOpen"
+		:return-focus-to="accessibilityBtnRef"
+	/>
 </template>
 
 <style scoped lang="scss">
@@ -328,6 +360,7 @@ header.app-header {
 
 .lang-switch-btn,
 .mode-switch-btn,
+.a11y-toggle-btn,
 .header-socials {
 	max-height: 0;
 	opacity: 0;
@@ -341,6 +374,7 @@ header.app-header {
 .header-controls.is-pinned {
 	.lang-switch-btn,
 	.mode-switch-btn,
+	.a11y-toggle-btn,
 	.header-socials {
 		max-height: 300px;
 		opacity: 1;
@@ -374,7 +408,8 @@ header.app-header {
 	}
 }
 
-.mode-switch-btn {
+.mode-switch-btn,
+.a11y-toggle-btn {
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;

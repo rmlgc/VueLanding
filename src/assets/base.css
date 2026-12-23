@@ -17,6 +17,9 @@
 
     --font-size-base: clamp(1rem, 0.95rem + 0.1765vw, 1.15rem);
     --scale-factor: 1.25;
+
+    /* Accessibility panel overrides: multiplier only, never a fixed size — see useAccessibility.ts */
+    --a11y-font-scale: 1;
 }
 
 @media (prefers-color-scheme: light) {
@@ -36,6 +39,24 @@
     }
 }
 
+/* High Contrast theme: only reachable via the accessibility panel toggle (html.a11y-high-contrast),
+   never tied to a system media query — it's a deliberate opt-in, not a preference match. Pure
+   black/white/yellow for the maximum possible contrast ratio, overriding light or dark alike. */
+html.a11y-high-contrast {
+    --text-color: #ffffff;
+    --text-color-muted: #e6e6e6;
+    --text-color-opacity: rgba(255, 255, 255, 0.35);
+    --background-color: #000000;
+    --background-color-card: #000000;
+    --background-color-opacity: rgba(0, 0, 0, 0.85);
+    --link-color: #ffe600;
+    --link-color-opacity: rgba(255, 230, 0, 0.3);
+    --link-background-color: #ffe600;
+    --link-background-color-opacity: rgba(255, 230, 0, 0.3);
+    --accent-color: #ffe600;
+    --border-color: #ffffff;
+}
+
 *,
 *::before,
 *::after {
@@ -45,8 +66,38 @@
 }
 
 html {
-    font-size: var(--font-size-base);
+    font-size: calc(var(--font-size-base) * var(--a11y-font-scale));
     scroll-behavior: smooth;
+}
+
+/* Reduced motion: driven only by the accessibility panel's own toggle (html.a11y-reduced-motion).
+   NavMenu's intro demo separately checks shouldReduceMotion(), which also reads the OS/browser
+   prefers-reduced-motion preference in JS — but that check is scoped to just that one animation.
+   A blanket `@media (prefers-reduced-motion: reduce)` rule here was tried and reverted: on a
+   system/browser where that preference is already on, it silenced every transition site-wide
+   with no way for the panel's toggle to undo it (a media query can't be turned off by a class),
+   making the toggle look broken. The explicit in-session toggle is the only source of truth for
+   this blanket CSS rule, so turning it off always, reliably brings animations back.
+
+   `animation: none` (not just a near-zero duration/iteration-count) matters here: an infinite
+   keyframe animation (e.g. WipPage's bounce) that gets its iteration-count forced to 1 finishes
+   and goes idle — removing that override later does NOT replay it, since nothing re-triggered
+   it. Fully disabling with `animation: none` and then lifting the override is what makes the
+   browser treat it as a fresh animation again, so toggling reduced-motion off actually resumes
+   it instead of leaving it stuck. */
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Keyboard navigation: a visible focus ring everywhere, without adding one back for mouse/touch
+   clicks that :focus-visible already filters out. */
+:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 body {
@@ -214,4 +265,15 @@ blockquote cite {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--text-color-opacity);
+}
+
+/* Printing no longer patches this screen design's CSS at all — see PrintResume.vue and
+   .app-screen-content / .print-cv-root in App.vue, which swap the whole screen UI out for a
+   dedicated plain CV markup instead. The one thing still needed here: <body>'s own background
+   (whichever theme was active) otherwise shows through on any page area past where the printed
+   CV content ends. */
+@media print {
+    body {
+        background: #ffffff !important;
+    }
 }
