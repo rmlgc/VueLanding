@@ -1,8 +1,14 @@
 import { ref, computed, watchEffect } from 'vue';
 
 // Deliberately not persisted across reloads (same pattern as useContentMode): every fresh load
-// starts from the device/browser defaults (font size via rem, prefers-reduced-motion, color
-// scheme) and the visitor opts into any override only for the current session.
+// starts from the device/browser defaults (font size via rem, color scheme) and the visitor opts
+// into any override only for the current session.
+//
+// `reducedMotion` here is the panel's own manual toggle only — not combined with the OS/browser
+// prefers-reduced-motion preference. That combination was tried and reverted: on a system where
+// that preference is already on, it made both the CSS blanket (base.css) and this intro-demo
+// check fire regardless of the toggle, with no way to turn either back on from the panel. The
+// explicit in-session toggle is the one thing both react to now.
 
 // 1 is "la configuración actual" (already responsive via rem/clamp) — steps only nudge up/down
 // from there. Going below 0.875 was considered and dropped: shrinking body text below that
@@ -34,17 +40,6 @@ export function toggleReducedMotion() {
 
 export function toggleHighContrast() {
   highContrast.value = !highContrast.value;
-}
-
-export function prefersReducedMotionSystem(): boolean {
-  if (typeof window === 'undefined' || !window.matchMedia) return false;
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-// Combines the visitor's explicit in-session toggle with the OS/browser preference, so any
-// script-driven animation (that CSS alone can't neutralize) can check a single source of truth.
-export function shouldReduceMotion(): boolean {
-  return reducedMotion.value || prefersReducedMotionSystem();
 }
 
 if (typeof document !== 'undefined') {

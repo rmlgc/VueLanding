@@ -3,12 +3,13 @@
 	import { useI18n } from '@/i18n'
 	import { useContentMode } from '@/composables/useContentMode'
 	import { useContactMailto } from '@/composables/useContactMailto'
-	import { shouldReduceMotion } from '@/composables/useAccessibility'
+	import { useAccessibility } from '@/composables/useAccessibility'
 	import AccessibilityPanel from './AccessibilityPanel.vue'
 
 	const { locale, toggleLocale, t } = useI18n()
 	const { isSummary, setContentMode, toggleContentMode } = useContentMode()
 	const mailtoUrl = useContactMailto()
+	const { reducedMotion } = useAccessibility()
 
 	const isAccessibilityPanelOpen = ref(false)
 	const accessibilityBtnRef = ref<HTMLElement | null>(null)
@@ -127,10 +128,11 @@
 	}
 
 	onMounted(async () => {
-		// A visitor who asked for reduced motion (OS setting or the a11y panel's own toggle) does
-		// not get the auto-playing intro at all — not even a shortened version of it — they just
-		// land straight on Modo Resumen with the nav closed.
-		if (shouldReduceMotion()) {
+		// A visitor who has explicitly turned on reduced motion from the a11y panel does not get
+		// the auto-playing intro at all — not even a shortened version of it — they just land
+		// straight on Modo Resumen with the nav closed. Deliberately not also gated on the OS/
+		// browser's own prefers-reduced-motion: see the note in useAccessibility.ts.
+		if (reducedMotion.value) {
 			setContentMode('resumen')
 			return
 		}
